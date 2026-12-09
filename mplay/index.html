@@ -29,13 +29,13 @@
 .tile .src{position:absolute;left:7px;top:7px;width:20px;height:20px;border-radius:6px;background:rgba(0,0,0,.55);display:grid;place-items:center}
 .tile .src svg{width:12px;height:12px}
 /* 250x165 native tile: square Flick on the left, brand panel on the right */
-.tile.ad{width:250px;background:#502314;display:flex}
+.tile.ad{width:250px;background:var(--tc,#222);display:flex}
 .tile.ad .fhost{border-radius:14px 0 0 14px}
 .tile.ad .bar{flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:9px 8px 9px 9px;text-align:left;color:#fff}
-.tile.ad .bar .lg{width:28px;height:28px;border-radius:50%;background:#f5ebdc;color:#d62300;display:grid;place-items:center;font-size:10px;font-weight:900}
+.tile.ad .bar .lg{width:30px;height:30px;border-radius:50%}
 .tile.ad .bar b{display:block;font-size:12px;line-height:1.2;margin-top:6px}
-.tile.ad .bar em{display:block;font-style:normal;color:#f0c9b5;font-weight:500;font-size:10.5px;margin-top:2px}
-.tile.ad .bar .ex{align-self:stretch;height:24px;border-radius:999px;background:#ff8732;color:#502314;display:grid;place-items:center;font-size:10.5px;font-weight:800}
+.tile.ad .bar em{display:block;font-style:normal;color:rgba(255,255,255,.72);font-weight:500;font-size:10.5px;margin-top:2px}
+.tile.ad .bar .ex{align-self:stretch;height:24px;border-radius:999px;background:#fff;color:#111;display:grid;place-items:center;font-size:10.5px;font-weight:800}
 .lockfoot{position:absolute;left:0;right:0;bottom:calc(var(--bot) + 18px);display:flex;align-items:center;justify-content:space-between;padding:0 26px}
 .lockfoot .ib{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.14);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:grid;place-items:center}
 .lockfoot .ib svg{width:20px;height:20px}
@@ -46,7 +46,7 @@
 #xp{background:rgba(10,10,10,.5);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
 #xp .card{position:absolute;left:12px;right:12px;top:50%;transform:translateY(-50%);background:#141414;border-radius:22px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5)}
 #xp .hd{display:flex;align-items:center;gap:10px;padding:12px 14px}
-#xp .hd .lg{width:32px;height:32px;border-radius:50%;background:#f5ebdc;color:#d62300;display:grid;place-items:center;font-size:12px;font-weight:900}
+#xp .hd .lg{width:34px;height:34px;border-radius:50%}
 #xp .hd b{display:block;font-size:14px}
 #xp .hd span{font-size:12px;color:#a9a9a9}
 #xp .hd .x{margin-left:auto;width:32px;height:32px;border-radius:50%;background:#262626;display:grid;place-items:center}
@@ -79,7 +79,7 @@
 .vid.ad .fslot{position:absolute;left:0;right:0;top:calc(var(--top) + 40px);bottom:calc(var(--bot) + 132px);display:grid;place-items:center}
 .vid.ad .fslot .fhost{border-radius:14px}
 .vid.ad .adhd{position:absolute;left:14px;right:14px;bottom:calc(var(--bot) + 82px);z-index:3;display:flex;align-items:center;gap:9px}
-.vid.ad .adhd .lg{width:34px;height:34px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;font-weight:800;font-size:11px;letter-spacing:.5px}
+.vid.ad .adhd .lg{width:36px;height:36px;border-radius:50%}
 .vid.ad .adhd b{display:block;font-size:14px}
 .vid.ad .adhd span{font-size:12px;color:#bdbdbd}
 .vid.ad .vbar{background:#fff;color:#111;font-weight:700}
@@ -100,7 +100,7 @@
 .art span{font-size:11.5px;color:#bcbcbc}
 .nat{border-radius:18px;background:#fff;color:#111;overflow:hidden;margin:4px 0 10px}
 .nat .hd{display:flex;align-items:center;gap:9px;padding:10px 12px}
-.nat .hd .lg{width:30px;height:30px;border-radius:50%;background:#5a3e2b;color:#fff;display:grid;place-items:center;font-size:10px;font-weight:800}
+.nat .hd .lg{width:32px;height:32px;border-radius:50%}
 .nat .hd b{display:block;font-size:13.5px}
 .nat .hd span{font-size:11.5px;color:#6b6b6b}
 .nat .ft{display:flex;align-items:center;gap:10px;padding:10px 12px 12px}
@@ -115,10 +115,17 @@ const IM = {
   t1:"photo-1546519638-68e109498ffc", t2:"photo-1507525428034-b723cf961d3e", t3:"photo-1501386761578-eac5c94b800a", t4:"photo-1504674900247-0877df9cc836", t5:"photo-1574629810360-7efbbe195018",
   a1:"photo-1449824913935-59a10b8d2000", a2:"photo-1500530855697-b586d89ba3ee", a3:"photo-1529156069898-49953e39b3ac", a4:"photo-1517836357463-d25dfeac3438"
 };
+const RAIL = [
+  { k:"bk", c:"#502314", p:"Your Whopper, your way. Pick a favourite and order ahead.", cta:"Order now" },
+  { k:"redbull", c:"#0e1d4f", p:"Red Bull gives you wiiings. Pick your edition.", cta:"Shop now" },
+  { k:"newera", c:"#1b2a4a", p:"Rep your team. Four caps, one tap away.", cta:"Shop caps" },
+  { k:"lovesac", c:"#2b2622", p:"Pick your sac. Sink in.", cta:"Shop Sacs" },
+  { k:"aveeno", c:"#3f5a3a", p:"Daily hydration for every skin and hair type. Find yours.", cta:"Shop now" }
+];
 const PLAY_SVG = `<svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>`;
 const VIDS = [
   { img:IM.t1, who:"Courtside Daily", h:"Rookie guard drops 41 in his first start", p:"Highlights · 2.1M views", dur:"15s" },
-  { ad:"zara" },
+  { ad:"zaramulti" },
   { img:IM.t2, who:"Wander Weekly", h:"5 beach towns that still feel like a secret", p:"Travel · 864K views", dur:"18s" },
   { img:IM.t3, who:"Front Row", h:"The surprise guest nobody saw coming", p:"Music · 1.3M views", dur:"16s" },
   { img:IM.t4, who:"Five Minute Kitchen", h:"The 10 minute dinner everyone is making", p:"Food · 702K views", dur:"14s" }
@@ -137,9 +144,9 @@ window.APP = {
   sub:"M-Play",
   intro:"The Metro lock screen is the first thing a Metro customer sees, dozens of times a day. Here Flicks run in the lock screen carousel, in the vertical video player and in the content feed, all without unlocking the phone.",
   FORMATS:[
-    { n:"Lock screen carousel", d:"Burger King · plays in the carousel, expands to full size", spec:"Display/Native 250x165", run(){ highlight(document.querySelector(".tile.ad")); $("rail").scrollTo({left:0,behavior:"smooth"}); }, on:s => !s.top },
-    { n:"Vertical video player", d:"Zara · between videos in the lock screen player", spec:"Vertical video 540x960 · :15", run(){ openPlayer(1); }, on:s => s.top === "player" },
-    { n:"Content feed native", d:"Aveeno · native card in the lock screen feed", spec:"Display/Native 300x250", run(){ openFeed(true); }, on:s => s.top === "feed" }
+    { n:"Lock screen carousel", d:"Burger King, Red Bull, New Era, Lovesac, Aveeno · five Flicks, each expands to full size", spec:"Display/Native 250x165", run(){ highlight($("rail")); $("rail").scrollTo({left:0,behavior:"smooth"}); }, on:s => !s.top },
+    { n:"Vertical video player", d:"Zara multi-product Flick · between videos in the lock screen player", spec:"Vertical video 540x960 · :15", run(){ openPlayer(1); }, on:s => s.top === "player" },
+    { n:"Content feed native", d:"Cadillac · native card in the lock screen feed", spec:"Display/Native 300x250", run(){ openFeed(true); }, on:s => s.top === "feed" }
   ],
   screen(){ return `
   <div class="lock" id="lock">
@@ -150,7 +157,7 @@ window.APP = {
     <div class="widgets">
       <button class="wx" onclick="toast('Weather')"><svg viewBox="0 0 24 24" fill="#ffd54a"><circle cx="12" cy="12" r="5"/></svg>61°</button>
       <button onclick="openFeed()" aria-label="Offers"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M20 12v8H4v-8M2 7h20v5H2zM12 22V7M12 7S9 2 6.5 3.5 8 7 12 7zm0 0s3-5 5.5-3.5S16 7 12 7z"/></svg></button>
-      <button onclick="toast('Messages')" aria-label="Messages"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></button>
+      <button onclick="openPlayer(0)" aria-label="Watch"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><rect x="6" y="3" width="12" height="18" rx="3"/><path d="M10.5 9.5v5l4-2.5z" fill="#fff"/></svg></button>
       <button onclick="toast('Metro by T-Mobile')" aria-label="Metro"><span class="mz">m</span></button>
     </div>
     <div class="rail-h"><span>For you</span><button onclick="openFeed()">See all</button></div>
@@ -164,9 +171,9 @@ window.APP = {
 
   <div class="layer fade" id="xp" onclick="if(event.target===this)back()">
     <div class="card">
-      <div class="hd"><span class="lg">BK</span><div><b>Burger King</b><span>Sponsored</span></div><button class="x" onclick="back()" aria-label="Close">${ICON.close}</button></div>
+      <div class="hd"><span id="xpLogo"></span><div><b id="xpName"></b><span>Sponsored</span></div><button class="x" onclick="back()" aria-label="Close">${ICON.close}</button></div>
       <div id="xpSlot"></div>
-      <div class="ft"><p>Your Whopper, your way. Pick a favourite and order ahead.</p><button class="cta" onclick="ctaFor('bk',$('xp'))">Order now</button></div>
+      <div class="ft"><p id="xpCopy"></p><button class="cta" id="xpCta"></button></div>
     </div>
   </div>
 
@@ -180,15 +187,13 @@ window.APP = {
   </div>`; },
   boot(){
     $("rail").innerHTML = `
-      <div class="tile ad">${slot("bk",165,165)}
-        <button class="bar" onclick="openXp()"><span><span class="lg">BK</span><b>Burger King</b><em>Sponsored</em></span><span class="ex">Expand</span></button></div>
-      ${VIDS.map((v,i) => v.ad ? "" : `<button class="tile" onclick="openPlayer(${i})"><img src="${U(v.img,300,450)}" alt=""><span class="src">${PLAY_SVG}</span><span class="cap">${v.h}</span></button>`).join("")}`;
-    $("xpSlot").innerHTML = slot("bk","100%","calc(min(100vw,390px) - 24px)");
+      ${RAIL.map((r,i) => `<div class="tile ad" style="--tc:${r.c}">${slot(r.k,165,165)}
+        <button class="bar" onclick="openXp(${i})"><span>${logo(r.k)}<b>${FL[r.k].name}</b><em>Sponsored</em></span><span class="ex">Expand</span></button></div>`).join("")}`;
     $("pfeed").innerHTML = VIDS.map((v,i) => v.ad ? `
       <section class="vid ad" data-i="${i}">
         <div class="fslot" id="zslot"></div>
-        <div class="adhd"><span class="lg">ZARA</span><div><b>Zara <span class="adpill">Ad</span></b><span>New season jackets</span></div></div>
-        <button class="vbar" onclick="ctaFor('zara',$('player'))">Shop now</button>
+        <div class="adhd">${logo("zara")}<div><b>Zara <span class="adpill">Ad</span></b><span>New in: the winter edit</span></div></div>
+        <button class="vbar" onclick="ctaFor('zaramulti',$('player'))">Shop now</button>
       </section>` : `
       <section class="vid" data-i="${i}" style="--dur:${v.dur}">
         <img src="${U(v.img,800,1500)}" alt=""><div class="grad"></div>
@@ -203,10 +208,10 @@ window.APP = {
       <div class="fh"><button onclick="back()" aria-label="Back">${ICON.back}</button><h2>For you</h2></div>
       <div class="chips noscroll"><span class="on">Top stories</span><span>Sports</span><span>Entertainment</span><span>Deals</span><span>Local</span></div>
       ${art(IM.a1,"City council approves new late night bus routes","Metro News · 2h")}
-      <div class="nat" id="aveenoCard">
-        <div class="hd"><span class="lg">AV</span><div><b>Aveeno</b><span>Sponsored</span></div></div>
-        ${slot("aveeno","100%","calc((min(100vw,390px) - 24px))")}
-        <div class="ft"><p>Daily hydration for every skin and hair type. Find yours.</p><button class="cta" onclick="ctaFor('aveeno',$('feed'))">Shop now</button></div>
+      <div class="nat" id="natCard">
+        <div class="hd">${logo("cadillac")}<div><b>Cadillac</b><span>Sponsored</span></div></div>
+        ${slot("cadillac","100%","calc((min(100vw,390px) - 24px))")}
+        <div class="ft"><p>Optiq. Move into EV luxury, in the color that fits you.</p><button class="cta" onclick="ctaFor('cadillac',$('feed'))">Explore Optiq</button></div>
       </div>
       ${art(IM.a2,"The best scenic drives to take before winter","Travel · 4h")}
       ${art(IM.a3,"Group chats are getting a big upgrade this month","Tech · 5h")}
@@ -220,12 +225,18 @@ function sizeZara(){
   const box = el.getBoundingClientRect(); const W = $("screen").clientWidth;
   const availH = el.clientHeight || ($("screen").clientHeight - 260);
   const w = Math.min(W - 24, Math.round(availH * 9/16)), h = Math.round(w * 16/9);
-  if(!el.firstChild){ el.innerHTML = slot("zara", w, h); observeAll(el); }
+  if(!el.firstChild){ el.innerHTML = slot("zaramulti", w, h); observeAll(el); }
   else { const fh = el.querySelector(".fhost"); fh.style.width = w+"px"; fh.style.height = h+"px"; }
 }
-function openXp(){ openLayer("xp"); }
+function openXp(i){
+  const r = RAIL[i];
+  $("xpLogo").innerHTML = logo(r.k); $("xpName").textContent = FL[r.k].name; $("xpCopy").textContent = r.p;
+  $("xpCta").textContent = r.cta; $("xpCta").onclick = () => ctaFor(r.k, $("xp"));
+  $("xpSlot").innerHTML = slot(r.k,"100%","calc(min(100vw,390px) - 24px)");
+  openLayer("xp");
+}
 function openPlayer(i){ openLayer("player"); sizeZara(); requestAnimationFrame(() => { const t = document.querySelector(`#pfeed .vid[data-i="${i}"]`); $("pfeed").scrollTop = t ? t.offsetTop : 0; }); }
-function openFeed(focusAd){ openLayer("feed"); $("feedScroll").scrollTop = 0; if(focusAd) setTimeout(() => highlight($("aveenoCard")), 350); }
+function openFeed(focusAd){ openLayer("feed"); $("feedScroll").scrollTop = 0; if(focusAd) setTimeout(() => highlight($("natCard")), 350); }
 </script>
 <script src="../assets/flicks.js"></script>
 </body>

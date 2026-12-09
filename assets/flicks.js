@@ -9,6 +9,7 @@
 const DV3P = `window.clickTag="";window.AD_CONFIG=window.AD_CONFIG||{};window.AD_CONFIG.dsp="dv360_3p";window.AD_CONFIG.macros={};window.AD_CONFIG.clickTracker={"mode":"clicktag","template":""};`;
 const URLTAG = `var ExitApi=window.ExitApi||{exit:function(){}};var clickTag=(function(){try{var s=(location.search||"")+"&"+((location.hash||"").replace(/^#/,""));var m=/[?&]clickTag=([^&]*)/.exec(s);return m?decodeURIComponent(m[1]):"";}catch(e){return "";}})();`;
 const HOUSE = `var ExitApi=window.ExitApi||{exit:function(){}},clickTag="";window.AD_CONFIG=window.AD_CONFIG||{};window.AD_CONFIG.dsp="house";window.AD_CONFIG.clickTracker={"mode":"exit","template":""};`;
+const STUDIO = `window.AD_CONFIG=window.AD_CONFIG||{};window.AD_CONFIG.dsp="dv360_studio";window.AD_CONFIG.publisherInfo={};window.AD_CONFIG.clickTracker={"mode":"exit","template":""};`;
 const FL = {
   bk:      { name:"Burger King", pre:HOUSE, src:"https://flicks.flamapp.live/dzvxyq/ad.js", w:540, h:540,
              site:"https://www.bk.com/menu", v:{} },
@@ -17,6 +18,8 @@ const FL = {
              v:{0:"https://www.zara.com/us/en/polka-dot-bomber-jacket-p08372236.html?v1=594401057&v2=2417772",
                 1:"https://www.zara.com/us/en/checked-bomber-jacket-p06318268.html?v1=590685516",
                 2:"https://www.zara.com/us/en/houndstooth-print-jacket-p05854708.html"} },
+  zaramulti:{ name:"Zara", kind:"url", url:"https://serve-dev.ads.flamapp.ai/embed?ad=flCQX4ThyZ2B4cQlMAQD2pu5", w:360, h:640,
+             site:"https://www.zara.com/us/en/woman-new-in-l1180.html", v:{} },
   aveeno:  { name:"Aveeno", pre:DV3P, src:"https://flicks.flamapp.live/um792g/ad.js", w:540, h:540,
              site:"https://aveeno.com/products/daily-moisturizing",
              v:{0:"https://aveeno.com/products/daily-moisturizing",
@@ -57,6 +60,18 @@ const FL = {
              v:{0:"https://www.underarmour.com/en-us/p/heatgear_elite_womens_crop_mock_short_sleeve/6014710.html?dwvar_6014710_color=008",
                 1:"https://www.underarmour.com/en-us/p/heatgear_elite_womens_crop_mock_short_sleeve/6014710.html?dwvar_6014710_color=600",
                 2:"https://www.underarmour.com/en-us/p/heatgear_elite_womens_crop_mock_short_sleeve/6014710.html"} },
+  redbull: { name:"Red Bull", pre:URLTAG+STUDIO, src:"https://flicks.flamapp.live/lp9g6v/ad.js", w:540, h:540,
+             site:"https://www.redbull.com/us-en/energydrink/red-bull-energy-drink", v:{} },
+  newera:  { name:"New Era", pre:DV3P, src:"https://flicks.flamapp.live/gwhttp/ad.js", w:540, h:540,
+             site:"https://www.neweracap.com/products/new-york-mets-9forty-apex-snapback",
+             v:{0:"https://www.neweracap.com/products/new-york-mets-9forty-apex-snapback",
+                1:"https://www.neweracap.com/products/detroit-tigers-washed-stone-cotton-9twenty-adjustable",
+                2:"https://www.neweracap.com/products/alpha-industries-x-los-angeles-dodgers-olive-green-9forty-m-crown-a-frame-snapback",
+                3:"https://www.neweracap.com/products/new-york-yankees-side-patch-bright-red-9forty-adjustable"} },
+  lovesac: { name:"Lovesac", pre:URLTAG+STUDIO, src:"https://flicks.flamapp.live/vnswvi/ad.js", w:540, h:540,
+             site:"https://www.lovesac.com/sacs", v:{} },
+  cadillac:{ name:"Cadillac", pre:URLTAG+STUDIO, src:"https://flicks.flamapp.live/z70k1k/ad.js", w:540, h:540,
+             site:"https://www.cadillac.com/electric/optiq", v:{} },
   ulta:    { name:"Ulta Beauty", pre:DV3P, src:"https://flicks.flamapp.live/tzed9x/ad.js", w:540, h:540,
              site:"https://www.ulta.com/p/macximal-silky-matte-lipstick-pimprod2043558?sku=2644466",
              v:{0:"https://www.ulta.com/p/macximal-silky-matte-lipstick-pimprod2043558?sku=2644466",
@@ -64,6 +79,11 @@ const FL = {
                 2:"https://www.ulta.com/p/matte-revolution-lipstick-pimprod2043355"} }
 };
 Object.assign(FL, (window.APP && APP.FLICKS_EXTRA) || {});
+const LOGO = { bk:"burgerking.svg", redbull:"redbull.svg", cadillac:"cadillac.svg", lovesac:"lovesac.svg", newera:"neweracap.webp", zara:"zara.webp", zaramulti:"zara.webp",
+  gucci:"gucci.webp", samsung:"samsung.webp", coach:"coach.webp", cayman:"cayman.webp", aveeno:"aveeno.webp", gm:"generalmills.webp", ram:"ramtrucks.webp",
+  ulta:"ultabeauty.webp", ua:"underarmour.webp" };
+/* The advertiser's real logo as a round avatar. */
+function logo(key, cls="lg"){ return `<img class="${cls}" src="../assets/logos/${LOGO[key]}" alt="${FL[key].name}">`; }
 
 const FONT_SCAN = `(function(){var seen={},head=document.head||document.documentElement,until=Date.now()+3e4;function add(css){if(seen[css])return;seen[css]=1;var s=document.createElement("style");s.textContent=css;head.appendChild(s)}function scan(){try{var ps=document.getElementsByTagName("vertex-player");for(var i=0;i<ps.length;i++){var r=ps[i].shadowRoot;if(!r)continue;var n=r.querySelectorAll("style,link[rel=stylesheet]");for(var j=0;j<n.length;j++){var el=n[j];if(el.tagName==="LINK"){if(/fonts\\.googleapis\\.com/.test(el.href)&&!seen[el.href]){seen[el.href]=1;var l=document.createElement("link");l.rel="stylesheet";l.href=el.href;head.appendChild(l)}continue}var m=(el.textContent||"").match(/@font-face\\s*\\{[^}]*\\}/g);if(m)add(m.join(""))}}}catch(e){}if(Date.now()<until)setTimeout(scan,250)}scan()})();`;
 
@@ -111,7 +131,8 @@ function mount(host){
   fr.title = `${f.name} Flick`;
   fr.setAttribute("allow","autoplay; fullscreen; encrypted-media"); fr.setAttribute("scrolling","no");
   fr.style.width = f.w+"px"; fr.style.height = f.h+"px";
-  fr.srcdoc = tagDoc(id, f);
+  if(f.kind === "url"){ fr.src = f.url; fr.addEventListener("load", () => setTimeout(() => setReady(id), 600), { once:true }); }
+  else fr.srcdoc = tagDoc(id, f);
   const fit = () => { const w = host.clientWidth, h = host.clientHeight; if(!w || !h) return;
     const sc = Math.min(w/f.w, h/f.h); fr.style.transform = `translate(${(w-f.w*sc)/2}px,${(h-f.h*sc)/2}px) scale(${sc})`; };
   fit(); s.ro = new ResizeObserver(fit); s.ro.observe(host);

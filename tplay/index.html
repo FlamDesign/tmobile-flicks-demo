@@ -32,7 +32,7 @@
 .story span i{width:14px;height:14px;border-radius:3px;display:inline-block;background:var(--c,#1a73e8)}
 .nat{margin:12px 14px 4px;border-radius:14px;border:1px solid #ececec;overflow:hidden;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.05)}
 .nat .hd{display:flex;align-items:center;gap:9px;padding:10px 12px}
-.nat .hd .lg{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:800;color:#fff;background:#1428a0}
+.nat .hd .lg{width:32px;height:32px;border-radius:50%}
 .nat .hd b{display:block;font-size:13.5px}
 .nat .hd span{font-size:11.5px;color:#777}
 .nat .hd .k{margin-left:auto;color:#999;font-weight:800}
@@ -61,7 +61,7 @@
 #inter .it .x{min-width:34px;height:34px;border-radius:999px;background:#262626;display:grid;place-items:center;font-size:13px;font-weight:700;color:#fff;padding:0 10px}
 #inter .ib{position:absolute;left:0;right:0;top:calc(var(--top) + 56px);bottom:calc(var(--bot) + 20px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 16px;gap:16px}
 #inter .br{display:flex;align-items:center;gap:10px;align-self:stretch}
-#inter .br .lg{width:36px;height:36px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;font-size:10px;font-weight:900;letter-spacing:.5px}
+#inter .br .lg{width:38px;height:38px;border-radius:50%}
 #inter .br b{display:block;font-size:15px}
 #inter .br span{font-size:12px;color:#aaa}
 #inter .fhost{border-radius:16px}
@@ -97,7 +97,7 @@
 .vid.ad .fslot{position:absolute;left:0;right:0;top:calc(var(--top) + 48px);bottom:calc(var(--bot) + 122px);display:grid;place-items:center}
 .vid.ad .fslot .fhost{border-radius:14px}
 .vid.ad .adhd{position:absolute;left:14px;right:14px;bottom:calc(var(--bot) + 74px);display:flex;align-items:center;gap:9px}
-.vid.ad .adhd .lg{width:34px;height:34px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;font-weight:800;font-size:9px;letter-spacing:.6px}
+.vid.ad .adhd .lg{width:36px;height:36px;border-radius:50%}
 .vid.ad .adhd b{display:block;font-size:14px}
 .vid.ad .adhd span{font-size:12px;color:#bdbdbd}
 .vid.ad .vbar{position:absolute;left:12px;right:12px;bottom:calc(var(--bot) + 18px);height:46px;border-radius:12px;background:#fff;color:#111;font-weight:700;font-size:14px}
@@ -161,7 +161,7 @@ window.APP = {
   <div class="layer fade" id="inter">
     <div class="it"><span>Ad</span><button class="x" id="interX" onclick="closeInter()">5</button></div>
     <div class="ib">
-      <div class="br"><span class="lg">COACH</span><div><b>Coach</b><span>Sponsored</span></div></div>
+      <div class="br">${logo("coach")}<div><b>Coach</b><span>Sponsored</span></div></div>
       <div id="interSlot"></div>
       <button class="cta" onclick="ctaFor('coach',$('inter'))">Shop now</button>
     </div>
@@ -183,7 +183,7 @@ window.APP = {
       <div class="sec"><h3>Top Stories</h3><span class="fol">+ Follow</span><span class="k">⋮</span></div>
       <div class="stories noscroll">${STORIES.map((s,i) => `<button class="story" onclick="openStory(${i})"><img src="${U(s[0],360,240)}" alt=""><b>${s[1]}</b><span><i style="--c:${s[2]}"></i>${s[3]}</span></button>`).join("")}</div>
       <div class="nat" id="samsungCard">
-        <div class="hd"><span class="lg">S</span><div><b>Samsung</b><span>Sponsored</span></div><span class="k">⋮</span></div>
+        <div class="hd">${logo("samsung")}<div><b>Samsung</b><span>Sponsored</span></div><span class="k">⋮</span></div>
         ${slot("samsung","100%","calc(min(100vw,390px) - 30px)")}
         <div class="ft"><p>Galaxy S26. Pick your color and see it in your hand.</p><button class="cta" onclick="ctaFor('samsung',$('home'))">Buy now</button></div>
       </div>
@@ -192,7 +192,7 @@ window.APP = {
       <div class="sec"><h3>Entertainment</h3><span class="fol">+ Follow</span><span class="k">⋮</span></div>
       ${ENT.slice(0,2).map((e,i) => row(e,i)).join("")}
       <div class="nat" id="caymanCard">
-        <div class="hd"><span class="lg" style="background:#00838f">CI</span><div><b>Cayman Islands</b><span>Sponsored</span></div><span class="k">⋮</span></div>
+        <div class="hd">${logo("cayman")}<div><b>Cayman Islands</b><span>Sponsored</span></div><span class="k">⋮</span></div>
         ${slot("cayman","100%","calc(min(100vw,390px) - 30px)")}
         <div class="ft"><p>Beaches, reefs and nights out. Choose your Cayman.</p><button class="cta" onclick="ctaFor('cayman',$('home'))">Plan a trip</button></div>
       </div>
@@ -202,7 +202,7 @@ window.APP = {
     $("wfeed").innerHTML = VIDS.map((v,i) => v.ad ? `
       <section class="vid ad" data-i="${i}">
         <div class="fslot" id="gslot"></div>
-        <div class="adhd"><span class="lg">GUCCI</span><div><b>Gucci <span class="adpill">Ad</span></b><span>The new collection</span></div></div>
+        <div class="adhd">${logo("gucci")}<div><b>Gucci <span class="adpill">Ad</span></b><span>The new collection</span></div></div>
         <button class="vbar" onclick="ctaFor('gucci',$('watch'))">Shop now</button>
       </section>` : `
       <section class="vid" data-i="${i}">
