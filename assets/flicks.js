@@ -201,7 +201,7 @@ let toastT; function toast(t){ const el = $("toast"); el.textContent = t; el.cla
 const STACK = [];
 function openLayer(id, opts={}){
   const el = $(id); if(!el || STACK.includes(id)) return;
-  STACK.push(id); el.classList.add("on"); observeAll(el);
+  STACK.push(id); el.style.zIndex = 100 + STACK.length; el.classList.add("on"); observeAll(el);
   history.pushState({ tf:1, n:STACK.length }, "");
   opts.onOpen && opts.onOpen(el);
   markFmt();
