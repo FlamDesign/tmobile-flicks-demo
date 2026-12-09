@@ -196,7 +196,8 @@ function host(u){ try{ return new URL(u).host.replace(/^www\./,""); }catch(e){ r
 let toastT; function toast(t){ const el = $("toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove("on"), 2200); }
 
 /* ---------------------------------------------------------------------------
-   LAYERS + BACK: every layer (interstitial, player, article) is a history entry.
+   LAYERS + BACK: each history entry records how many layers were open (n).
+   Back (in-app or the phone's) returns to that depth; jumps never leave the page.
    --------------------------------------------------------------------------- */
 const STACK = [];
 function openLayer(id, opts={}){
@@ -207,31 +208,33 @@ function openLayer(id, opts={}){
   markFmt();
 }
 function closeTop(){ const id = STACK.pop(); if(id){ $(id).classList.remove("on"); (APP.onClose||(()=>{}))(id); } markFmt(); }
-function back(){ if(STACK.length || $("sheetFmt").classList.contains("on")) history.back(); }
 function closeAll(){ while(STACK.length) closeTop(); }
-let runAfterPop = null;
-addEventListener("popstate", () => {
-  if(runAfterPop !== null){ const i = runAfterPop; runAfterPop = null; APP.FORMATS[i].run(); markFmt(i); return; }
-  if($("sheetFmt").classList.contains("on")){ $("sheetFmt").classList.remove("on"); if(pendingRun !== null){ const i = pendingRun; pendingRun = null; runNow(i); } return; }
-  closeTop();
+const sheetOn = () => $("sheetFmt").classList.contains("on");
+function back(){
+  const st = history.state || {};
+  const ours = st.tf && (sheetOn() ? st.sheet : (st.n === STACK.length && !st.sheet));
+  if(ours && (STACK.length || sheetOn())) { history.back(); return; }
+  if(sheetOn()) $("sheetFmt").classList.remove("on"); else closeTop();
+}
+addEventListener("popstate", e => {
+  const st = e.state || {};
+  if(sheetOn() && !st.sheet) $("sheetFmt").classList.remove("on");
+  const target = st.tf ? (st.n || 0) : 0;
+  while(STACK.length > target) closeTop();
 });
 addEventListener("keydown", e => { if(e.key === "Escape") back(); });
 
 /* ---------------------------------------------------------------------------
    EXPLORE FLICKS: side list on a laptop, pill + sheet on a phone
    --------------------------------------------------------------------------- */
-let pendingRun = null;
 function fmtList(){
   return APP.FORMATS.map((f,i) => `<button class="fitem" data-f="${i}" onclick="runFmt(${i})"><i>${i+1}</i><div><b>${f.n}</b><span>${f.d}</span><small>${f.spec}</small></div></button>`).join("");
 }
-function runFmt(i){
-  if($("sheetFmt").classList.contains("on")){ pendingRun = i; history.back(); return; }
-  runNow(i);
-}
-/* Close any open layers first, rewinding exactly their history entries, then run the placement. Never leaves the page. */
+function runFmt(i){ runNow(i); }
 function runNow(i){
-  const n = STACK.length;
-  if(n){ closeAll(); runAfterPop = i; history.go(-n); return; }
+  $("sheetFmt").classList.remove("on");
+  closeAll();
+  history.replaceState({ tf:1, n:0 }, "");
   APP.FORMATS[i].run(); markFmt(i);
 }
 let lastFmt = 0;
@@ -241,7 +244,7 @@ function markFmt(i){
   let on = APP.FORMATS.findIndex(f => f.on && f.on(st)); if(on < 0) on = -1;
   document.querySelectorAll(".fitem").forEach(b => b.classList.toggle("on", +b.dataset.f === on));
 }
-function openFmt(){ $("sheetFmt").classList.add("on"); history.pushState({ tf:1, sheet:1 }, ""); }
+function openFmt(){ $("sheetFmt").classList.add("on"); history.pushState({ tf:1, sheet:1, n:STACK.length }, ""); }
 function highlight(el){ if(!el) return; el.classList.remove("pulse"); void el.offsetWidth; el.classList.add("pulse"); }
 
 /* ---------------------------------------------------------------------------
@@ -284,7 +287,7 @@ addEventListener("resize", layout);
 
 /* boot */
 shell(); layout();
-history.replaceState({ tf:1, root:1 }, "");
+history.replaceState({ tf:1, n:0 }, "");
 APP.boot && APP.boot();
 observeAll();
 const qf = +new URLSearchParams(location.search).get("f");
