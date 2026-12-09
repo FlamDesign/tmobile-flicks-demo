@@ -10,7 +10,7 @@ const DV3P = `window.clickTag="";window.AD_CONFIG=window.AD_CONFIG||{};window.AD
 const URLTAG = `var ExitApi=window.ExitApi||{exit:function(){}};var clickTag=(function(){try{var s=(location.search||"")+"&"+((location.hash||"").replace(/^#/,""));var m=/[?&]clickTag=([^&]*)/.exec(s);return m?decodeURIComponent(m[1]):"";}catch(e){return "";}})();`;
 const HOUSE = `var ExitApi=window.ExitApi||{exit:function(){}},clickTag="";window.AD_CONFIG=window.AD_CONFIG||{};window.AD_CONFIG.dsp="house";window.AD_CONFIG.clickTracker={"mode":"exit","template":""};`;
 const FL = {
-  bk:      { name:"Burger King", pre:HOUSE, src:"https://flicks.flamapp.live/dzvxyq/ad.js", w:1280, h:720,
+  bk:      { name:"Burger King", pre:HOUSE, src:"https://flicks.flamapp.live/dzvxyq/ad.js", w:540, h:540,
              site:"https://www.bk.com/menu", v:{} },
   zara:    { name:"Zara", pre:DV3P, src:"https://flicks.flamapp.live/typxqe/ad.js", w:540, h:960,
              site:"https://www.zara.com/us/en/polka-dot-bomber-jacket-p08372236.html?v1=594401057&v2=2417772",
@@ -29,7 +29,9 @@ const FL = {
                 2:"https://www.samsung.com/us/smartphones/galaxy-s26/buy/galaxy-s26-512gb-unlocked-sku-sm-s942uzkfxaa/"} },
   gucci:   { name:"Gucci", pre:DV3P, src:"https://flicks.flamapp.live/sfb39l/ad.js", w:540, h:960,
              site:"https://www.net-a-porter.com/en-us/shop/product/gucci/clothing/midi-dresses/belted-satin-jacquard-midi-shirt-dress/46376663162893685",
-             v:{0:"https://www.net-a-porter.com/en-us/shop/product/gucci/clothing/midi-dresses/belted-satin-jacquard-midi-shirt-dress/46376663162893685"} },
+             v:{0:"https://www.net-a-porter.com/en-us/shop/product/gucci/clothing/midi-dresses/belted-satin-jacquard-midi-shirt-dress/46376663162893685",
+                1:"https://www.net-a-porter.com/en-us/shop/product/gucci/clothing/midi-dresses/flora-place-printed-silk-twill-midi-dress/46376663163189901",
+                2:"https://www.net-a-porter.com/en-us/shop/designer/gucci/clothing/blazers"} },
   cayman:  { name:"Cayman Islands", pre:URLTAG, src:"https://native-ads.appless.workers.dev/6aa776159846b99b24d49ce4_m1ugyq/ad.js", w:540, h:540,
              site:"https://www.visitcaymanislands.com/en-us/things-to-do/beaches",
              v:{0:"https://www.visitcaymanislands.com/en-us/things-to-do/beaches",
@@ -72,7 +74,7 @@ function tagDoc(slot, f){
 window.open=function(u){t({type:"cta",url:String(u||"")});return null};
 window.__vxOpen=function(u){t({type:"cta",url:u||""});return true};
 document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&e.target.closest("a[target=_blank]");if(a){e.preventDefault();t({type:"cta",url:a.href})}},true);
-function hook(v){if(v.__flam)return;v.__flam=1;(function nocta(){var r=v.shadowRoot;if(r&&!r.querySelector("style[data-flam-nocta]")){var st=document.createElement("style");st.setAttribute("data-flam-nocta","");st.textContent="[data-vertex-trigger=cta],[data-click-action=link],.vx-cta,a.vx-cta{display:none!important}";r.appendChild(st)}setTimeout(nocta,400)})();
+function hook(v){if(v.__flam)return;v.__flam=1;(function nocta(){var r=v.shadowRoot;if(r&&!r.querySelector("style[data-flam-nocta]")){var st=document.createElement("style");st.setAttribute("data-flam-nocta","");st.textContent="[data-vertex-trigger=cta],button[data-vertex-trigger]:not(.vx-swatch):not([data-vertex-diff]),[data-click-action=link],.vx-cta,a.vx-cta{display:none!important}";r.appendChild(st)}setTimeout(nocta,400)})();
 v.addEventListener("vertex-ready",function(){t({type:"ready"})});
 v.addEventListener("vertex-error",function(e){var d=e.detail||{};if(d.recovered||d.severity==="warning"){t({type:"warn",msg:(d.code||d.message||"")+""});return}t({type:"error",msg:(d.message||d.code||"render error")+""})});
 v.addEventListener("vertex-cta",function(e){var d=e.detail||{};t({type:"cta",url:d.url||""})});

@@ -28,12 +28,14 @@
 .tile .cap{position:absolute;left:0;right:0;bottom:0;padding:22px 8px 8px;font-size:11px;font-weight:600;line-height:1.25;background:linear-gradient(180deg,transparent,rgba(0,0,0,.82))}
 .tile .src{position:absolute;left:7px;top:7px;width:20px;height:20px;border-radius:6px;background:rgba(0,0,0,.55);display:grid;place-items:center}
 .tile .src svg{width:12px;height:12px}
-.tile.ad{width:250px;background:#111}
-.tile.ad .fhost{border-radius:14px 14px 0 0}
-.tile.ad .bar{position:absolute;left:0;right:0;bottom:0;height:24px;display:flex;align-items:center;gap:6px;padding:0 6px 0 8px;background:#111;font-size:11px;font-weight:600}
-.tile.ad .bar .lg{width:16px;height:16px;border-radius:50%;background:#f5ebdc;color:#d62300;display:grid;place-items:center;font-size:8px;font-weight:900}
-.tile.ad .bar em{font-style:normal;color:#b9b9b9;font-weight:500}
-.tile.ad .bar .ex{margin-left:auto;width:20px;height:20px;border-radius:6px;background:#2a2a2a;display:grid;place-items:center}
+/* 250x165 native tile: square Flick on the left, brand panel on the right */
+.tile.ad{width:250px;background:#502314;display:flex}
+.tile.ad .fhost{border-radius:14px 0 0 14px}
+.tile.ad .bar{flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:9px 8px 9px 9px;text-align:left;color:#fff}
+.tile.ad .bar .lg{width:28px;height:28px;border-radius:50%;background:#f5ebdc;color:#d62300;display:grid;place-items:center;font-size:10px;font-weight:900}
+.tile.ad .bar b{display:block;font-size:12px;line-height:1.2;margin-top:6px}
+.tile.ad .bar em{display:block;font-style:normal;color:#f0c9b5;font-weight:500;font-size:10.5px;margin-top:2px}
+.tile.ad .bar .ex{align-self:stretch;height:24px;border-radius:999px;background:#ff8732;color:#502314;display:grid;place-items:center;font-size:10.5px;font-weight:800}
 .lockfoot{position:absolute;left:0;right:0;bottom:calc(var(--bot) + 18px);display:flex;align-items:center;justify-content:space-between;padding:0 26px}
 .lockfoot .ib{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.14);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:grid;place-items:center}
 .lockfoot .ib svg{width:20px;height:20px}
@@ -135,7 +137,7 @@ window.APP = {
   sub:"M-Play",
   intro:"The Metro lock screen is the first thing a Metro customer sees, dozens of times a day. Here Flicks run in the lock screen carousel, in the vertical video player and in the content feed, all without unlocking the phone.",
   FORMATS:[
-    { n:"Lock screen carousel", d:"Burger King · plays in the carousel, opens full size on tap", spec:"Display/Native 250x165", run(){ highlight(document.querySelector(".tile.ad")); $("rail").scrollTo({left:0,behavior:"smooth"}); }, on:s => !s.top },
+    { n:"Lock screen carousel", d:"Burger King · plays in the carousel, expands to full size", spec:"Display/Native 250x165", run(){ highlight(document.querySelector(".tile.ad")); $("rail").scrollTo({left:0,behavior:"smooth"}); }, on:s => !s.top },
     { n:"Vertical video player", d:"Zara · between videos in the lock screen player", spec:"Vertical video 540x960 · :15", run(){ openPlayer(1); }, on:s => s.top === "player" },
     { n:"Content feed native", d:"Aveeno · native card in the lock screen feed", spec:"Display/Native 300x250", run(){ openFeed(true); }, on:s => s.top === "feed" }
   ],
@@ -178,10 +180,10 @@ window.APP = {
   </div>`; },
   boot(){
     $("rail").innerHTML = `
-      <div class="tile ad">${slot("bk",250,141)}
-        <div class="bar" onclick="openXp()"><span class="lg">BK</span>Burger King <em>· Ad</em><span class="ex">${ICON.expand}</span></div></div>
+      <div class="tile ad">${slot("bk",165,165)}
+        <button class="bar" onclick="openXp()"><span><span class="lg">BK</span><b>Burger King</b><em>Sponsored</em></span><span class="ex">Expand</span></button></div>
       ${VIDS.map((v,i) => v.ad ? "" : `<button class="tile" onclick="openPlayer(${i})"><img src="${U(v.img,300,450)}" alt=""><span class="src">${PLAY_SVG}</span><span class="cap">${v.h}</span></button>`).join("")}`;
-    $("xpSlot").innerHTML = slot("bk","100%",206);
+    $("xpSlot").innerHTML = slot("bk","100%","calc(min(100vw,390px) - 24px)");
     $("pfeed").innerHTML = VIDS.map((v,i) => v.ad ? `
       <section class="vid ad" data-i="${i}">
         <div class="fslot" id="zslot"></div>
