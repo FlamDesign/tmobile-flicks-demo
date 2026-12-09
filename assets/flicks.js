@@ -69,6 +69,8 @@ const FL = {
              site:"https://www.nike.com/w/womens-training-gym-clothing-58jtoz5e1x6z6ymx6", v:{} },
   mercedes:{ name:"Mercedes-Benz", pre:`var ExitApi=window.ExitApi||{exit:function(){}},clickTag="";`, src:"https://native-ads.appless.workers.dev/6a9bc07393e71f3ec9b12c81_i3pdeq/ad.js", w:540, h:540,
              site:"https://www.mbusa.com/en/vehicles/class/s-class/sedan", v:{} },
+  levis:   { name:"Levi's", pre:`var ExitApi=window.ExitApi||{exit:function(){}},clickTag="";`, src:"https://native-ads-dev.appless.workers.dev/6a96c6969e74536944c4167f_z64116/ad.js", w:540, h:540,
+             site:"https://www.levi.com/US/en_US/clothing/women/jeans/c/levi_clothing_women_jeans", v:{} },
   cadillac:{ name:"Cadillac", pre:URLTAG+STUDIO, src:"https://flicks.flamapp.live/z70k1k/ad.js", w:540, h:540,
              site:"https://www.cadillac.com/electric/optiq", v:{} },
   ulta:    { name:"Ulta Beauty", pre:DV3P, src:"https://flicks.flamapp.live/tzed9x/ad.js", w:540, h:540,
@@ -79,7 +81,7 @@ const FL = {
 };
 Object.assign(FL, (window.APP && APP.FLICKS_EXTRA) || {});
 const LOGO = { bk:"burgerking.svg", redbull:"redbull.svg", cadillac:"cadillac.svg", nike:"nike.svg", mercedes:"mercedes.svg", zara:"zara.webp", zaramulti:"zara.webp", zararunway:"zara.webp",
-  gucci:"gucci.webp", samsung:"samsung.webp", coach:"coach.webp", cayman:"cayman.webp", aveeno:"aveeno.webp", gm:"generalmills.webp", ram:"ramtrucks.webp",
+  gucci:"gucci.webp", samsung:"samsung.webp", coach:"coach.webp", cayman:"cayman.webp", aveeno:"aveeno.webp", gm:"generalmills.webp", ram:"ramtrucks.webp", levis:"levis.svg",
   ulta:"ultabeauty.webp", ua:"underarmour.webp" };
 /* The advertiser's real logo as a round avatar. */
 function logo(key, cls="lg"){ return `<img class="${cls}" src="../assets/logos/${LOGO[key]}" alt="${FL[key].name}">`; }

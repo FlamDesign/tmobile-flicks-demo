@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/flicks.css?v=1796784620">
+<link rel="stylesheet" href="../assets/flicks.css?v=1796784665">
 <style>
 /* ================= MetroZone skin (Metro by T-Mobile, Android, dark) ================= */
 :root{--mz:#9b5cff}
@@ -117,7 +117,7 @@ window.APP = {
   sub:"MetroZone",
   FORMATS:[
     { n:"Feed native", b:"General Mills", spec:"Display/Native 300x250", run(){ toCard("gmCard"); }, on:s => !s.top && seen("gmCard") },
-    { n:"Interstitial", b:"Ram", spec:"Interstitial 320x480", run(){ openStory(0, false); }, on:s => s.top === "inter" },
+    { n:"Interstitial", b:"Levi's", spec:"Interstitial 320x480", run(){ openStory(0, false); }, on:s => s.top === "inter" },
     { n:"Outstream video in article", b:"Under Armour", spec:"Outstream 300x250 · :15, can be skippable", run(){ openStory(1, true); }, on:s => s.top === "article" },
     { n:"Feed native", b:"Ulta Beauty", spec:"Display/Native 300x250", run(){ toCard("ultaCard"); }, on:s => !s.top && seen("ultaCard") }
   ],
@@ -140,7 +140,7 @@ window.APP = {
   <div class="layer fade" id="inter">
     <div class="it"><span class="adl">Ad</span><button class="x" id="interX" onclick="closeInter()">5</button></div>
     <div class="fs" id="interSlot"></div>
-    <div class="bt">${logo("ram")}<div><b>Ram 1500</b><span>Sponsored</span></div><button class="cta" onclick="ctaFor('ram',$('inter'))">Build yours</button></div>
+    <div class="bt">${logo("levis")}<div><b>Levi's</b><span>Sponsored</span></div><button class="cta" onclick="ctaFor('levis',$('inter'))">Shop now</button></div>
   </div>
 
   <div class="layer" id="article">
@@ -179,9 +179,10 @@ function seen(id){ const el = $(id), sc = $("home"); if(!el || !sc) return false
 function toCard(id){ const sc = $("home"); if(!id){ sc.scrollTo({top:0,behavior:"smooth"}); return; } const el = $(id); sc.scrollTo({ top: el.offsetTop - 30, behavior:"smooth" }); setTimeout(() => { highlight(el); markFmt(); }, 450); }
 document.addEventListener("scroll", () => markFmt(), true);
 function sizeInter(){
-  const el = $("interSlot"); if(!el) return; const W = $("screen").clientWidth - 16, H = el.clientHeight || ($("screen").clientHeight - 220);
-  const w = Math.min(W, Math.round(H * 9/16)), h = Math.round(w * 16/9);
-  if(!el.firstChild){ el.innerHTML = slot("ram", w, h); observeAll(el); } else { const f = el.querySelector(".fhost"); f.style.width = w+"px"; f.style.height = h+"px"; }
+  /* Square Flick, as large as the space between the ad label and the brand bar allows */
+  const el = $("interSlot"); if(!el) return; const W = $("screen").clientWidth - 24, H = el.clientHeight || ($("screen").clientHeight - 220);
+  const d = Math.max(200, Math.min(W, H));
+  if(!el.firstChild){ el.innerHTML = slot("levis", d, d); observeAll(el); } else { const f = el.querySelector(".fhost"); f.style.width = d+"px"; f.style.height = d+"px"; }
 }
 let interT;
 function openStory(i, skipInter){
@@ -202,6 +203,6 @@ function openStory(i, skipInter){
 }
 function closeInter(){ if($("interX").textContent.trim()) { toast("You can close the ad in a moment"); return; } back(); }
 </script>
-<script src="../assets/flicks.js?v=1796784620"></script>
+<script src="../assets/flicks.js?v=1796784665"></script>
 </body>
 </html>
