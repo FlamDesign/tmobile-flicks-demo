@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/flicks.css?v=1796784274">
+<link rel="stylesheet" href="../assets/flicks.css?v=1796784552">
 <style>
 /* ================= T-Play skin (T-Mobile, Android, light) ================= */
 #screen{--sbc:#111;background:#fff}
@@ -151,14 +151,12 @@ const I = {
 };
 window.APP = {
   key:"tplay",
-  title:"Flicks in T-Play",
   sub:"T-Play",
-  intro:"T-Play brings personalized news, video and entertainment to T-Mobile customers. Here Flicks run as native cards in the news feed, in the vertical video player and as a full-screen interstitial, in the slots T-Play sells today.",
   FORMATS:[
-    { n:"Top Stories native", d:"Samsung Galaxy S26 · native card under Top Stories", spec:"Display/Native 300x250", run(){ toTop("samsungCard"); }, on:s => !s.top && seen("samsungCard") },
-    { n:"Latest Videos vertical video", d:"Gucci · between videos in the Watch feed", spec:"Vertical video 540x960 · :15", run(){ openWatch(1); }, on:s => s.top === "watch" },
-    { n:"Entertainment native", d:"Cayman Islands · native card in the Entertainment feed", spec:"Display/Native 300x250", run(){ toTop("caymanCard"); }, on:s => !s.top && seen("caymanCard") },
-    { n:"Interstitial", d:"Coach · full screen when a story opens", spec:"Interstitial 320x480", run(){ openStory(0); }, on:s => s.top === "inter" }
+    { n:"Top Stories native", b:"Samsung", spec:"Display/Native 300x250", run(){ toTop("samsungCard"); }, on:s => !s.top && seen("samsungCard") },
+    { n:"Latest Videos vertical video", b:"Gucci", spec:"Vertical video 540x960 · :15", run(){ openWatch(1); }, on:s => s.top === "watch" },
+    { n:"Entertainment native", b:"Cayman Islands", spec:"Display/Native 300x250", run(){ toTop("caymanCard"); }, on:s => !s.top && seen("caymanCard") },
+    { n:"Interstitial", b:"Coach", spec:"Interstitial 320x480", run(){ openStory(0); }, on:s => s.top === "inter" }
   ],
   screen(){ return `
   <div class="app">
@@ -252,6 +250,6 @@ function openStory(i){
 }
 function closeInter(){ if($("interX").textContent.trim()) { toast("You can close the ad in a moment"); return; } back(); }
 </script>
-<script src="../assets/flicks.js?v=1796784274"></script>
+<script src="../assets/flicks.js?v=1796784552"></script>
 </body>
 </html>

@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/flicks.css?v=1796784274">
+<link rel="stylesheet" href="../assets/flicks.css?v=1796784552">
 <style>
 /* ================= MetroZone skin (Metro by T-Mobile, Android, dark) ================= */
 :root{--mz:#9b5cff}
@@ -114,14 +114,12 @@ const I = {
 };
 window.APP = {
   key:"metrozone",
-  title:"Flicks in MetroZone",
   sub:"MetroZone",
-  intro:"MetroZone is the news and entertainment home for Metro customers. Here Flicks run as native cards in the feed, as a full-screen interstitial when a story opens and as outstream video inside the article.",
   FORMATS:[
-    { n:"Feed native", d:"General Mills · native card in the For You feed", spec:"Display/Native 300x250", run(){ toCard("gmCard"); }, on:s => !s.top && seen("gmCard") },
-    { n:"Interstitial", d:"Ram · full screen when a story opens", spec:"Interstitial 320x480", run(){ openStory(0, false); }, on:s => s.top === "inter" },
-    { n:"Outstream video in article", d:"Under Armour · plays inside the story", spec:"Outstream 300x250 · :15, can be skippable", run(){ openStory(1, true); }, on:s => s.top === "article" },
-    { n:"Feed native", d:"Ulta Beauty · native card further down the feed", spec:"Display/Native 300x250", run(){ toCard("ultaCard"); }, on:s => !s.top && seen("ultaCard") }
+    { n:"Feed native", b:"General Mills", spec:"Display/Native 300x250", run(){ toCard("gmCard"); }, on:s => !s.top && seen("gmCard") },
+    { n:"Interstitial", b:"Ram", spec:"Interstitial 320x480", run(){ openStory(0, false); }, on:s => s.top === "inter" },
+    { n:"Outstream video in article", b:"Under Armour", spec:"Outstream 300x250 · :15, can be skippable", run(){ openStory(1, true); }, on:s => s.top === "article" },
+    { n:"Feed native", b:"Ulta Beauty", spec:"Display/Native 300x250", run(){ toCard("ultaCard"); }, on:s => !s.top && seen("ultaCard") }
   ],
   screen(){ return `
   <div class="app">
@@ -204,6 +202,6 @@ function openStory(i, skipInter){
 }
 function closeInter(){ if($("interX").textContent.trim()) { toast("You can close the ad in a moment"); return; } back(); }
 </script>
-<script src="../assets/flicks.js?v=1796784274"></script>
+<script src="../assets/flicks.js?v=1796784552"></script>
 </body>
 </html>

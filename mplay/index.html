@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Roboto+Flex:opsz,wght@8..144,200;8..144,300;8..144,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/flicks.css?v=1796784274">
+<link rel="stylesheet" href="../assets/flicks.css?v=1796784552">
 <style>
 /* ================= M-Play Lock screen skin (Metro, Android) ================= */
 .lock{position:absolute;inset:0;overflow:hidden;background:#222}
@@ -140,13 +140,11 @@ const ICON = {
 };
 window.APP = {
   key:"mplay",
-  title:"Flicks on the M-Play Lock screen",
   sub:"M-Play",
-  intro:"The Metro lock screen is the first thing a Metro customer sees, dozens of times a day. Here Flicks run in the lock screen carousel, in the vertical video player and in the content feed, all without unlocking the phone.",
   FORMATS:[
-    { n:"Lock screen carousel", d:"Burger King, Red Bull, Nike, Mercedes-Benz, Aveeno · five Flicks, each expands to full size", spec:"Display/Native 250x165", run(){ highlight($("rail")); $("rail").scrollTo({left:0,behavior:"smooth"}); }, on:s => !s.top },
-    { n:"Vertical video player", d:"Zara multi-product Flick · between videos in the lock screen player", spec:"Vertical video 540x960 · :15", run(){ openPlayer(1); }, on:s => s.top === "player" },
-    { n:"Content feed native", d:"Cadillac · native card in the lock screen feed", spec:"Display/Native 300x250", run(){ openFeed(true); }, on:s => s.top === "feed" }
+    { n:"Lock screen carousel", b:"Burger King, Red Bull, Nike, Mercedes-Benz, Aveeno", spec:"Display/Native 250x165", run(){ highlight($("rail")); $("rail").scrollTo({left:0,behavior:"smooth"}); }, on:s => !s.top },
+    { n:"Vertical video player", b:"Zara", spec:"Vertical video 540x960 · :15", run(){ openPlayer(1); }, on:s => s.top === "player" },
+    { n:"Content feed native", b:"Cadillac", spec:"Display/Native 300x250", run(){ openFeed(true); }, on:s => s.top === "feed" }
   ],
   screen(){ return `
   <div class="lock" id="lock">
@@ -237,6 +235,6 @@ function openXp(i){
 function openPlayer(i){ openLayer("player"); sizeZara(); requestAnimationFrame(() => { const t = document.querySelector(`#pfeed .vid[data-i="${i}"]`); $("pfeed").scrollTop = t ? t.offsetTop : 0; }); }
 function openFeed(focusAd){ openLayer("feed"); $("feedScroll").scrollTop = 0; if(focusAd) setTimeout(() => highlight($("natCard")), 350); }
 </script>
-<script src="../assets/flicks.js?v=1796784274"></script>
+<script src="../assets/flicks.js?v=1796784552"></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 /* T-Ads Mobile Media x Flicks: shared engine.
-   Each app page defines window.APP = { key, title, sub, intro, screen (HTML), FORMATS, boot() } and then loads this file.
+   Each app page defines window.APP = { key, sub, screen (HTML), FORMATS, boot() } and then loads this file.
    Flick embed, AV1 guard, ready/error bridge and lazy mounting come from the Flam publisher demo engine (france.tv build). */
 "use strict";
 
@@ -167,7 +167,7 @@ window.addEventListener("message", e => {
   else if(m.type === "error"){
     s.error = true; clearTimeout(s.timer); console.error("[flicks] render error", s.key, m.msg);
     const st = host.querySelector(".fstate"); st.className = "fstate err";
-    st.innerHTML = `<div><b>This Flick did not load</b><br>${esc(m.msg)}</div>`;
+    st.innerHTML = `<div><b>Flick did not load</b><br>Refresh to retry</div>`;
   }
   else if(m.type === "cta"){
     const now = Date.now(); if(now - s.lastCta < 900) return; s.lastCta = now;
@@ -225,10 +225,10 @@ addEventListener("popstate", e => {
 addEventListener("keydown", e => { if(e.key === "Escape") back(); });
 
 /* ---------------------------------------------------------------------------
-   EXPLORE FLICKS: side list on a laptop, pill + sheet on a phone
+   EXPLORE FLICKS: one floating button and a sheet
    --------------------------------------------------------------------------- */
 function fmtList(){
-  return APP.FORMATS.map((f,i) => `<button class="fitem" data-f="${i}" onclick="runFmt(${i})"><i>${i+1}</i><div><b>${f.n}</b><span>${f.d}</span><small>${f.spec}</small></div></button>`).join("");
+  return APP.FORMATS.map((f,i) => `<button class="fitem" data-f="${i}" onclick="runFmt(${i})"><i>${i+1}</i><div><b>${f.n}</b><span>${f.b} · ${f.spec}</span></div></button>`).join("");
 }
 function runFmt(i){ runNow(i); }
 function runNow(i){
@@ -251,18 +251,9 @@ function highlight(el){ if(!el) return; el.classList.remove("pulse"); void el.of
    SHELL + LAYOUT
    --------------------------------------------------------------------------- */
 const SBAR = `<div class="sbar"><span>9:30</span><span class="ic"><svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.2c2.4 0 4.6.9 6.3 2.5l1.2-1.3A10.6 10.6 0 0 0 8 .4 10.6 10.6 0 0 0 .5 3.4l1.2 1.3A8.8 8.8 0 0 1 8 2.2zm0 3.6c1.4 0 2.7.5 3.8 1.4l1.2-1.3A7.3 7.3 0 0 0 8 4a7.3 7.3 0 0 0-5 1.9l1.2 1.3A5.5 5.5 0 0 1 8 5.8zM8 9.4l2.4-2.2a3.6 3.6 0 0 0-4.8 0z"/></svg><svg width="15" height="12" viewBox="0 0 15 12"><path d="M15 0v12H0z"/></svg><svg width="24" height="12" viewBox="0 0 24 12"><rect x=".5" y=".5" width="20" height="11" rx="2.5" fill="none" stroke="currentColor"/><rect x="2" y="2" width="15" height="8" rx="1.2"/><rect x="21.5" y="4" width="1.6" height="4" rx=".6"/></svg></span></div>`;
-const APPS = [["mplay/","M-Play Lock screen"],["tplay/","T-Play"],["metrozone/","MetroZone"]];
 function shell(){
   document.body.insertAdjacentHTML("afterbegin", `
   <div id="stage">
-    <aside id="side">
-      <div class="brandline"><i></i>T-Ads Mobile Media × Flicks</div>
-      <h1>${APP.title}</h1>
-      <p>${APP.intro}</p>
-      <div class="flist" id="flist">${fmtList()}</div>
-      <div class="apps">${APPS.map(([p,n]) => `<a href="../${p}" class="${p.startsWith(APP.key)?"on":""}">${n}</a>`).join("")}<a href="../">All apps</a></div>
-      <div class="concept"><b>Concept by Flam.</b> Flicks are zero latency interactive videos. Advertisers shown are real; every other account, story and count is invented. Not affiliated with or endorsed by T-Mobile or the advertisers.</div>
-    </aside>
     <div id="deviceWrap"><div id="device"><div id="screen">
       ${SBAR}
       ${typeof APP.screen === "function" ? APP.screen() : APP.screen}
@@ -271,14 +262,14 @@ function shell(){
     </div></div></div>
   </div>
   <button id="fmtBtn" onclick="openFmt()">Explore Flicks <em>${APP.FORMATS.length}</em></button>
-  <div id="sheetFmt" onclick="if(event.target===this)back()"><div class="in"><div class="grab"></div><h3>Flicks in ${APP.sub}</h3><div class="sub">Concept by Flam · tap a placement to jump to it</div><div class="flist">${fmtList()}</div></div></div>`);
+  <div id="sheetFmt" onclick="if(event.target===this)back()"><div class="in"><div class="grab"></div><h3>Explore Flicks</h3><div class="flist">${fmtList()}</div></div></div>`);
 }
 function layout(){
   const mobile = innerWidth < 760 || (Math.min(innerWidth, innerHeight) < 600 && matchMedia("(pointer:coarse)").matches);
   document.body.classList.toggle("mobile", mobile);
   const dev = $("device"), wrap = $("deviceWrap");
   if(mobile){ dev.style.transform = ""; return; }
-  const sideW = 340 + 56, availW = innerWidth - sideW - 48, availH = innerHeight - 48;
+  const availW = innerWidth - 48, availH = innerHeight - 96;
   let s = Math.min(1, availH/868, availW/412); s = Math.max(.5, s);
   dev.style.transform = `scale(${s.toFixed(3)})`;
   wrap.style.width = (412*s)+"px"; wrap.style.height = (868*s)+"px";
