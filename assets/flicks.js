@@ -234,7 +234,7 @@ addEventListener("keydown", e => { if(e.key === "Escape") back(); });
    EXPLORE FLICKS: one floating button and a sheet
    --------------------------------------------------------------------------- */
 function fmtList(){
-  return APP.FORMATS.map((f,i) => `<button class="fitem" data-f="${i}" onclick="runFmt(${i})"><i>${i+1}</i><div><b>${f.n}</b><span>${f.b} · ${f.spec}</span></div></button>`).join("");
+  return APP.FORMATS.map((f,i) => `<button class="fitem" data-f="${i}" onclick="runFmt(${i})"><i>${i+1}</i><div><b>${f.n}</b></div></button>`).join("");
 }
 function runFmt(i){ runNow(i); }
 function runNow(i){

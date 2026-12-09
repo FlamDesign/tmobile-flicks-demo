@@ -14,7 +14,7 @@ img{display:block}
 #side h1{font-size:30px;line-height:1.12;margin:12px 0 10px;font-weight:800;letter-spacing:-.4px}
 #side p{color:#b9b0b6;font-size:14.5px;line-height:1.5;margin:0 0 18px}
 .flist{display:flex;flex-direction:column;gap:8px}
-.fitem{display:flex;gap:12px;align-items:center;text-align:left;width:100%;padding:11px 13px;border-radius:14px;background:#151216;border:1px solid #2a2229;transition:.2s}
+.fitem{display:flex;gap:12px;align-items:center;text-align:left;width:100%;padding:13px 14px;border-radius:14px;background:#151216;border:1px solid #2a2229;transition:.2s}
 .fitem:hover{border-color:#5a2b45;background:#1b1419}
 .fitem.on{border-color:var(--mag);background:#2a0c1d}
 .fitem i{font-style:normal;flex:none;width:24px;height:24px;border-radius:50%;background:#2e2630;display:grid;place-items:center;font-size:12px;font-weight:700}
