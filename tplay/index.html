@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>T-Play × Flicks (concept)</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/flicks.css">
+<style>
+/* ================= T-Play skin (T-Mobile, Android, light) ================= */
+#screen{--sbc:#111;background:#fff}
+.app{position:absolute;inset:0;background:#fff;color:#111}
+.hdr{position:absolute;left:0;right:0;top:0;z-index:20;background:#fff;padding:calc(var(--top) + 2px) 14px 8px;display:flex;align-items:center;gap:8px;border-bottom:1px solid #eee}
+.logo{display:flex;align-items:center;gap:6px;font-weight:700;font-size:17px;letter-spacing:-.2px}
+.logo .tm{display:flex;align-items:center;gap:2px;color:var(--mag);font-weight:900;font-size:20px;line-height:1}
+.logo .tm i{width:5px;height:5px;background:var(--mag);display:inline-block}
+.logo .m{color:var(--mag);font-weight:700}
+.logo .p{color:#1d1d1f;font-weight:600}
+.hdr .gear{margin-left:auto;width:34px;height:34px;display:grid;place-items:center}
+.scroll{position:absolute;left:0;right:0;top:calc(var(--top) + 46px);bottom:calc(var(--bot) + 60px);overflow-y:auto}
+.sec{display:flex;align-items:center;gap:8px;padding:14px 14px 10px}
+.sec h3{margin:0;font-size:17px;font-weight:700;flex:1}
+.sec .fol{font-size:12px;font-weight:600;border:1px solid #c9c9c9;border-radius:999px;padding:4px 10px;display:flex;align-items:center;gap:4px}
+.sec .k{width:20px;text-align:center;color:#666;font-weight:800}
+.stories{display:flex;gap:10px;overflow-x:auto;padding:0 14px 4px}
+.story{flex:none;width:160px;text-align:left}
+.story img{width:160px;height:104px;border-radius:12px;object-fit:cover}
+.story b{display:block;font-size:13px;line-height:1.3;font-weight:600;margin:7px 0 6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.story span{display:flex;align-items:center;gap:5px;font-size:11px;color:#777}
+.story span i{width:14px;height:14px;border-radius:3px;display:inline-block;background:var(--c,#1a73e8)}
+.nat{margin:12px 14px 4px;border-radius:14px;border:1px solid #ececec;overflow:hidden;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.nat .hd{display:flex;align-items:center;gap:9px;padding:10px 12px}
+.nat .hd .lg{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:800;color:#fff;background:#1428a0}
+.nat .hd b{display:block;font-size:13.5px}
+.nat .hd span{font-size:11.5px;color:#777}
+.nat .hd .k{margin-left:auto;color:#999;font-weight:800}
+.nat .ft{display:flex;align-items:center;gap:10px;padding:10px 12px 12px}
+.nat .ft p{margin:0;flex:1;font-size:13px;line-height:1.35;color:#333}
+.cta{flex:none;background:var(--mag);color:#fff;font-weight:700;font-size:13.5px;padding:9px 15px;border-radius:999px}
+.vids{display:flex;gap:10px;overflow-x:auto;padding:0 14px 4px}
+.vc{flex:none;width:132px;height:212px;border-radius:12px;overflow:hidden;position:relative;background:#222}
+.vc img{width:100%;height:100%;object-fit:cover}
+.vc .cap{position:absolute;left:0;right:0;bottom:0;padding:24px 8px 8px;font-size:11.5px;font-weight:600;color:#fff;line-height:1.25;background:linear-gradient(180deg,transparent,rgba(0,0,0,.8))}
+.vc .pl{position:absolute;right:8px;top:8px;width:24px;height:24px;border-radius:50%;background:rgba(0,0,0,.45);display:grid;place-items:center}
+.row{display:flex;gap:12px;padding:11px 14px;border-top:1px solid #f0f0f0;align-items:center;text-align:left;width:100%}
+.row div{flex:1}
+.row b{display:block;font-size:13.5px;line-height:1.32;font-weight:600}
+.row span{display:block;font-size:11px;color:#888;margin-top:5px}
+.row img{width:64px;height:64px;border-radius:10px;object-fit:cover;flex:none}
+.more{display:block;margin:6px auto 18px;font-size:13px;font-weight:600;border:1px solid #d6d6d6;border-radius:999px;padding:8px 18px}
+.nav{position:absolute;left:0;right:0;bottom:0;z-index:20;height:calc(60px + var(--bot));padding-bottom:var(--bot);background:#fff;border-top:1px solid #eee;display:flex}
+.nav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11.5px;font-weight:600;color:#777}
+.nav button.on{color:#111}
+.nav svg{width:22px;height:22px}
+
+/* interstitial */
+#inter{background:#0d0d0d;color:#fff}
+#inter .it{position:absolute;left:0;right:0;top:calc(var(--top) + 4px);display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-size:12px;color:#bbb}
+#inter .it .x{min-width:34px;height:34px;border-radius:999px;background:#262626;display:grid;place-items:center;font-size:13px;font-weight:700;color:#fff;padding:0 10px}
+#inter .ib{position:absolute;left:0;right:0;top:calc(var(--top) + 56px);bottom:calc(var(--bot) + 20px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 16px;gap:16px}
+#inter .br{display:flex;align-items:center;gap:10px;align-self:stretch}
+#inter .br .lg{width:36px;height:36px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;font-size:10px;font-weight:900;letter-spacing:.5px}
+#inter .br b{display:block;font-size:15px}
+#inter .br span{font-size:12px;color:#aaa}
+#inter .fhost{border-radius:16px}
+#inter .cta{align-self:stretch;text-align:center;padding:13px;font-size:15px;background:#fff;color:#111}
+
+/* article */
+#article{background:#fff;color:#111}
+#article .ah{position:absolute;left:0;right:0;top:0;padding:calc(var(--top) + 2px) 8px 8px;display:flex;align-items:center;gap:6px;border-bottom:1px solid #eee;background:#fff;z-index:2;font-weight:600}
+#article .ab{position:absolute;left:0;right:0;top:calc(var(--top) + 46px);bottom:0;overflow:auto;padding:14px 16px 40px}
+#article img{width:100%;height:210px;object-fit:cover;border-radius:12px}
+#article h1{font-size:22px;line-height:1.25;margin:14px 0 8px}
+#article .by{font-size:12px;color:#777;margin-bottom:12px}
+#article p{font-size:15px;line-height:1.6;color:#333}
+
+/* Watch: vertical video feed */
+#watch{background:#000}
+#watch .feed{position:absolute;inset:0;overflow-y:auto;scroll-snap-type:y mandatory}
+.vid{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;color:#fff}
+.vid > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vid .grad{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,transparent 22%,transparent 58%,rgba(0,0,0,.8) 100%)}
+.wtop{position:absolute;left:0;right:0;top:0;z-index:6;padding:calc(var(--top) + 4px) 10px 0;display:flex;align-items:center;gap:8px;color:#fff;pointer-events:none}
+.wtop button{pointer-events:auto;width:36px;height:36px;display:grid;place-items:center}
+.wtop .tabs{display:flex;gap:16px;font-size:15px;font-weight:700;margin:0 auto;padding-right:36px}
+.wtop .tabs span{opacity:.6}.wtop .tabs span.on{opacity:1;border-bottom:2px solid #fff;padding-bottom:3px}
+.vtxt{position:absolute;left:14px;right:78px;bottom:calc(var(--bot) + 34px);z-index:3}
+.vtxt .who{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;margin-bottom:6px}
+.vtxt .who img{width:28px;height:28px;border-radius:50%;object-fit:cover}
+.vtxt h4{margin:0 0 4px;font-size:15px;line-height:1.3}
+.vtxt p{margin:0;font-size:12.5px;color:#e6e6e6}
+.vside{position:absolute;right:10px;bottom:calc(var(--bot) + 40px);z-index:3;display:flex;flex-direction:column;gap:18px;align-items:center}
+.vside div{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600}
+.vside svg{width:28px;height:28px;filter:drop-shadow(0 1px 3px rgba(0,0,0,.5))}
+.vid.ad .fslot{position:absolute;left:0;right:0;top:calc(var(--top) + 48px);bottom:calc(var(--bot) + 122px);display:grid;place-items:center}
+.vid.ad .fslot .fhost{border-radius:14px}
+.vid.ad .adhd{position:absolute;left:14px;right:14px;bottom:calc(var(--bot) + 74px);display:flex;align-items:center;gap:9px}
+.vid.ad .adhd .lg{width:34px;height:34px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;font-weight:800;font-size:9px;letter-spacing:.6px}
+.vid.ad .adhd b{display:block;font-size:14px}
+.vid.ad .adhd span{font-size:12px;color:#bdbdbd}
+.vid.ad .vbar{position:absolute;left:12px;right:12px;bottom:calc(var(--bot) + 18px);height:46px;border-radius:12px;background:#fff;color:#111;font-weight:700;font-size:14px}
+.adpill{display:inline-block;font-size:10.5px;font-weight:700;background:rgba(255,255,255,.2);border-radius:4px;padding:1px 5px;margin-left:4px}
+</style>
+</head>
+<body>
+<script>
+const IM = {
+  s1:"photo-1493225457124-a3eb161ffa5f", s2:"photo-1446776811953-b23d57bd21aa", s3:"photo-1517649763962-0c623066013b", s4:"photo-1485846234645-a62644f84728",
+  v1:"photo-1515886657613-9f3515b0c78f", v2:"photo-1529626455594-4ff0802cfb7e", v3:"photo-1504674900247-0877df9cc836", v4:"photo-1546519638-68e109498ffc",
+  e1:"photo-1489599849927-2ee91cede3ba", e2:"photo-1514525253161-7a46d19cd819", e3:"photo-1440404653325-ab127d49abc1", e4:"photo-1478720568477-152d9b164e26", e5:"photo-1598899134739-24c46f58b8c0"
+};
+const STORIES = [
+  [IM.s1,"Four things the pop star said about her tour finale in London","#1a73e8","Entertainment Now · 1h"],
+  [IM.s2,"New lunar mission returns its first samples from the far side","#34a853","Science Today · 2h"],
+  [IM.s3,"Marathon season: the city routes runners love most","#ea4335","Sports Wire · 3h"],
+  [IM.s4,"Holiday movie slate: what is worth seeing this month","#fbbc04","Screen Report · 4h"]
+];
+const VIDS = [
+  { img:IM.v1, who:"Style Edit", h:"Three ways to wear one midi dress", p:"Fashion · 914K views" },
+  { ad:"gucci" },
+  { img:IM.v2, who:"Red Carpet Daily", h:"Every look from last night's premiere", p:"Celebrity · 1.6M views" },
+  { img:IM.v3, who:"Five Minute Kitchen", h:"The dinner trick chefs swear by", p:"Food · 702K views" },
+  { img:IM.v4, who:"Courtside Daily", h:"Buzzer beater of the season?", p:"Sports · 2.4M views" }
+];
+const ENT = [
+  [IM.e1,"Streaming picks: the 10 most watched shows this week","Screen Report · 2h"],
+  [IM.e2,"Festival lineup drops with three surprise headliners","Music Daily · 3h"],
+  [IM.e3,"The director's cut fans waited six years for is finally out","Film Desk · 5h"],
+  [IM.e4,"Awards season predictions: who is in, who is out","Entertainment Now · 6h"],
+  [IM.e5,"Behind the scenes of the year's biggest comedy","Screen Report · 8h"]
+];
+const I = {
+  play:`<svg width="12" height="12" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>`,
+  back:`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg>`,
+  heart:`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>`,
+  share:`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M14 5l7 7-7 7M21 12H9a6 6 0 0 0-6 6"/></svg>`,
+  save:`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M6 3h12v18l-6-4-6 4z"/></svg>`
+};
+window.APP = {
+  key:"tplay",
+  title:"Flicks in T-Play",
+  sub:"T-Play",
+  intro:"T-Play brings personalized news, video and entertainment to T-Mobile customers. Here Flicks run as native cards in the news feed, in the vertical video player and as a full-screen interstitial, in the slots T-Play sells today.",
+  FORMATS:[
+    { n:"Top Stories native", d:"Samsung Galaxy S26 · native card under Top Stories", spec:"Display/Native 300x250", run(){ toTop("samsungCard"); }, on:s => !s.top && seen("samsungCard") },
+    { n:"Latest Videos vertical video", d:"Gucci · between videos in the Watch feed", spec:"Vertical video 540x960 · :15", run(){ openWatch(1); }, on:s => s.top === "watch" },
+    { n:"Entertainment native", d:"Cayman Islands · native card in the Entertainment feed", spec:"Display/Native 300x250", run(){ toTop("caymanCard"); }, on:s => !s.top && seen("caymanCard") },
+    { n:"Interstitial", d:"Coach · full screen when a story opens", spec:"Interstitial 320x480", run(){ openStory(0); }, on:s => s.top === "inter" }
+  ],
+  screen(){ return `
+  <div class="app">
+    <div class="hdr"><div class="logo"><span class="tm">T</span><span class="m">Mobile</span><span class="p">Play</span></div>
+      <button class="gear" onclick="toast('Settings')" aria-label="Settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
+    <div class="scroll noscroll" id="home"></div>
+    <nav class="nav"><button class="on" onclick="toTop()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Read</button>
+      <button onclick="openWatch(0)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z" fill="currentColor"/></svg>Watch</button></nav>
+  </div>
+
+  <div class="layer fade" id="inter">
+    <div class="it"><span>Ad</span><button class="x" id="interX" onclick="closeInter()">5</button></div>
+    <div class="ib">
+      <div class="br"><span class="lg">COACH</span><div><b>Coach</b><span>Sponsored</span></div></div>
+      <div id="interSlot"></div>
+      <button class="cta" onclick="ctaFor('coach',$('inter'))">Shop now</button>
+    </div>
+  </div>
+
+  <div class="layer" id="article">
+    <div class="ah"><button onclick="back()" style="width:36px;height:36px;display:grid;place-items:center">${I.back}</button><span id="artSrc"></span></div>
+    <div class="ab noscroll"><img id="artImg" alt=""><h1 id="artH"></h1><div class="by" id="artBy"></div>
+      <p>This is a sample story inside the T-Play concept demo. The interstitial you just saw runs in T-Play's 320x480 interstitial slot, the moment a reader opens a story.</p>
+      <p>With a Flick in that slot, the reader can switch between products inside the ad itself before deciding to visit the advertiser.</p></div>
+  </div>
+
+  <div class="layer up" id="watch">
+    <div class="wtop"><button onclick="back()">${I.back}</button><div class="tabs"><span>Following</span><span class="on">For You</span></div></div>
+    <div class="feed noscroll" id="wfeed"></div>
+  </div>`; },
+  boot(){
+    $("home").innerHTML = `
+      <div class="sec"><h3>Top Stories</h3><span class="fol">+ Follow</span><span class="k">⋮</span></div>
+      <div class="stories noscroll">${STORIES.map((s,i) => `<button class="story" onclick="openStory(${i})"><img src="${U(s[0],360,240)}" alt=""><b>${s[1]}</b><span><i style="--c:${s[2]}"></i>${s[3]}</span></button>`).join("")}</div>
+      <div class="nat" id="samsungCard">
+        <div class="hd"><span class="lg">S</span><div><b>Samsung</b><span>Sponsored</span></div><span class="k">⋮</span></div>
+        ${slot("samsung","100%","calc(min(100vw,390px) - 30px)")}
+        <div class="ft"><p>Galaxy S26. Pick your color and see it in your hand.</p><button class="cta" onclick="ctaFor('samsung',$('home'))">Buy now</button></div>
+      </div>
+      <div class="sec"><h3>Latest Videos</h3><span class="k">⋮</span></div>
+      <div class="vids noscroll">${VIDS.filter(v => !v.ad).map(v => `<button class="vc" onclick="openWatch(${VIDS.indexOf(v)})"><img src="${U(v.img,300,480)}" alt=""><span class="pl">${I.play}</span><span class="cap">${v.h}</span></button>`).join("")}</div>
+      <div class="sec"><h3>Entertainment</h3><span class="fol">+ Follow</span><span class="k">⋮</span></div>
+      ${ENT.slice(0,2).map((e,i) => row(e,i)).join("")}
+      <div class="nat" id="caymanCard">
+        <div class="hd"><span class="lg" style="background:#00838f">CI</span><div><b>Cayman Islands</b><span>Sponsored</span></div><span class="k">⋮</span></div>
+        ${slot("cayman","100%","calc(min(100vw,390px) - 30px)")}
+        <div class="ft"><p>Beaches, reefs and nights out. Choose your Cayman.</p><button class="cta" onclick="ctaFor('cayman',$('home'))">Plan a trip</button></div>
+      </div>
+      ${ENT.slice(2).map((e,i) => row(e,i+2)).join("")}
+      <button class="more" onclick="toast('More Entertainment')">More Entertainment</button>`;
+    $("interSlot").innerHTML = "";
+    $("wfeed").innerHTML = VIDS.map((v,i) => v.ad ? `
+      <section class="vid ad" data-i="${i}">
+        <div class="fslot" id="gslot"></div>
+        <div class="adhd"><span class="lg">GUCCI</span><div><b>Gucci <span class="adpill">Ad</span></b><span>The new collection</span></div></div>
+        <button class="vbar" onclick="ctaFor('gucci',$('watch'))">Shop now</button>
+      </section>` : `
+      <section class="vid" data-i="${i}">
+        <img src="${U(v.img,800,1500)}" alt=""><div class="grad"></div>
+        <div class="vtxt"><div class="who"><img src="${U(v.img,80,80)}" alt="">${v.who}</div><h4>${v.h}</h4><p>${v.p}</p></div>
+        <div class="vside"><div>${I.heart}18K</div><div>${I.save}Save</div><div>${I.share}Share</div></div>
+      </section>`).join("");
+    addEventListener("resize", () => { sizeTall("gslot","gucci"); sizeInter(); });
+  },
+  onClose(id){ if(id === "inter") clearInterval(interT); }
+};
+function row(e,i){ return `<button class="row" onclick="openStory(${i+10})"><div><b>${e[1]}</b><span>${e[2]}</span></div><img src="${U(e[0],160,160)}" alt=""></button>`; }
+function seen(id){ const el = $(id), sc = $("home"); if(!el || !sc) return false; const r = el.getBoundingClientRect(), p = sc.getBoundingClientRect(); return r.top < p.bottom - 80 && r.bottom > p.top + 80; }
+function toTop(id){ const sc = $("home"); if(!id){ sc.scrollTo({top:0,behavior:"smooth"}); return; } const el = $(id); sc.scrollTo({ top: el.offsetTop - 8, behavior:"smooth" }); setTimeout(() => { highlight(el); markFmt(); }, 450); }
+document.addEventListener("scroll", () => markFmt(), true);
+/* 9:16 Flick sized to the space between the header and the CTA bar */
+function sizeTall(id, key){
+  const el = $(id); if(!el) return; const W = $("screen").clientWidth, H = el.clientHeight || ($("screen").clientHeight - 260);
+  const w = Math.min(W - 24, Math.round(H * 9/16)), h = Math.round(w * 16/9);
+  if(!el.firstChild){ el.innerHTML = slot(key, w, h); observeAll(el); } else { const f = el.querySelector(".fhost"); f.style.width = w+"px"; f.style.height = h+"px"; }
+}
+function sizeInter(){
+  const el = $("interSlot"); if(!el) return; const W = $("screen").clientWidth - 32, H = $("screen").clientHeight - 300;
+  const s = Math.max(200, Math.min(W, H));
+  if(!el.firstChild){ el.innerHTML = slot("coach", s, s); observeAll(el); } else { const f = el.querySelector(".fhost"); f.style.width = s+"px"; f.style.height = s+"px"; }
+}
+function openWatch(i){ openLayer("watch"); sizeTall("gslot","gucci"); requestAnimationFrame(() => { const t = document.querySelector(`#wfeed .vid[data-i="${i}"]`); $("wfeed").scrollTop = t ? t.offsetTop : 0; }); }
+let interT, pendingStory = 0;
+function openStory(i){
+  pendingStory = i;
+  const s = i >= 10 ? ENT[i-10] : STORIES[i];
+  $("artImg").src = U(s[0],800,420); $("artH").textContent = s[1]; $("artBy").textContent = i >= 10 ? s[2] : s[3]; $("artSrc").textContent = (i >= 10 ? s[2] : s[3]).split(" · ")[0];
+  openLayer("article");
+  openLayer("inter"); sizeInter();
+  let n = 5; $("interX").textContent = n; clearInterval(interT);
+  interT = setInterval(() => { n--; if(n > 0) $("interX").textContent = n; else { clearInterval(interT); $("interX").innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" stroke="#fff" stroke-width="2.4"><path d="M6 6l12 12M18 6L6 18"/></svg>`; } }, 1000);
+}
+function closeInter(){ if($("interX").textContent.trim()) { toast("You can close the ad in a moment"); return; } back(); }
+</script>
+<script src="../assets/flicks.js"></script>
+</body>
+</html>

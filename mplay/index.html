@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>M-Play Lock screen × Flicks (concept)</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Roboto+Flex:opsz,wght@8..144,200;8..144,300;8..144,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/flicks.css">
+<style>
+/* ================= M-Play Lock screen skin (Metro, Android) ================= */
+.lock{position:absolute;inset:0;overflow:hidden;background:#222}
+.lock .wp{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.02)}
+.lock .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.28) 0%,rgba(0,0,0,0) 28%,rgba(0,0,0,0) 48%,rgba(0,0,0,.55) 78%,rgba(0,0,0,.8) 100%)}
+.clock{position:absolute;left:0;right:0;top:calc(var(--top) + 46px);text-align:center;font-family:"Roboto Flex",Inter,sans-serif;font-weight:300;font-size:86px;letter-spacing:-1px;line-height:1;text-shadow:0 2px 18px rgba(0,0,0,.25)}
+.date{position:absolute;left:0;right:0;top:calc(var(--top) + 140px);text-align:center;font-size:15px;font-weight:500;text-shadow:0 1px 8px rgba(0,0,0,.4)}
+.widgets{position:absolute;left:0;right:0;top:calc(var(--top) + 172px);display:flex;justify-content:center;gap:12px}
+.widgets button{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.18);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:grid;place-items:center;border:1px solid rgba(255,255,255,.22)}
+.widgets svg{width:19px;height:19px}
+.widgets .wx{width:auto;padding:0 12px;border-radius:999px;font-size:13px;font-weight:600;gap:6px;display:flex;align-items:center}
+.mz{font-weight:800;font-size:13px;letter-spacing:-.3px}
+.rail-h{position:absolute;left:14px;right:14px;bottom:calc(var(--bot) + 252px);display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:600;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.rail-h button{font-size:12.5px;font-weight:600;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.18);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.rail{position:absolute;left:0;right:0;bottom:calc(var(--bot) + 76px);display:flex;gap:8px;overflow-x:auto;padding:0 14px;scroll-snap-type:x mandatory}
+.tile{flex:none;width:112px;height:165px;border-radius:14px;overflow:hidden;position:relative;scroll-snap-align:start;background:#333;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.tile img{width:100%;height:100%;object-fit:cover}
+.tile .cap{position:absolute;left:0;right:0;bottom:0;padding:22px 8px 8px;font-size:11px;font-weight:600;line-height:1.25;background:linear-gradient(180deg,transparent,rgba(0,0,0,.82))}
+.tile .src{position:absolute;left:7px;top:7px;width:20px;height:20px;border-radius:6px;background:rgba(0,0,0,.55);display:grid;place-items:center}
+.tile .src svg{width:12px;height:12px}
+.tile.ad{width:250px;background:#111}
+.tile.ad .fhost{border-radius:14px 14px 0 0}
+.tile.ad .bar{position:absolute;left:0;right:0;bottom:0;height:24px;display:flex;align-items:center;gap:6px;padding:0 6px 0 8px;background:#111;font-size:11px;font-weight:600}
+.tile.ad .bar .lg{width:16px;height:16px;border-radius:50%;background:#f5ebdc;color:#d62300;display:grid;place-items:center;font-size:8px;font-weight:900}
+.tile.ad .bar em{font-style:normal;color:#b9b9b9;font-weight:500}
+.tile.ad .bar .ex{margin-left:auto;width:20px;height:20px;border-radius:6px;background:#2a2a2a;display:grid;place-items:center}
+.lockfoot{position:absolute;left:0;right:0;bottom:calc(var(--bot) + 18px);display:flex;align-items:center;justify-content:space-between;padding:0 26px}
+.lockfoot .ib{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.14);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:grid;place-items:center}
+.lockfoot .ib svg{width:20px;height:20px}
+.lockfoot .sw{font-size:12px;color:#e8e8e8;display:flex;flex-direction:column;align-items:center;gap:6px}
+.lockfoot .sw i{width:16px;height:16px;border-left:2px solid #fff;border-top:2px solid #fff;transform:rotate(45deg) translate(2px,2px);display:block}
+
+/* expanded native card (tap on the carousel ad) */
+#xp{background:rgba(10,10,10,.5);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+#xp .card{position:absolute;left:12px;right:12px;top:50%;transform:translateY(-50%);background:#141414;border-radius:22px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+#xp .hd{display:flex;align-items:center;gap:10px;padding:12px 14px}
+#xp .hd .lg{width:32px;height:32px;border-radius:50%;background:#f5ebdc;color:#d62300;display:grid;place-items:center;font-size:12px;font-weight:900}
+#xp .hd b{display:block;font-size:14px}
+#xp .hd span{font-size:12px;color:#a9a9a9}
+#xp .hd .x{margin-left:auto;width:32px;height:32px;border-radius:50%;background:#262626;display:grid;place-items:center}
+#xp .ft{padding:12px 14px 14px;display:flex;align-items:center;gap:12px}
+#xp .ft p{margin:0;flex:1;font-size:13.5px;line-height:1.35;color:#ddd}
+.cta{flex:none;background:#fff;color:#111;font-weight:700;font-size:14px;padding:10px 16px;border-radius:999px}
+
+/* vertical video player */
+#player{background:#000}
+#player .feed{position:absolute;inset:0;overflow-y:auto;scroll-snap-type:y mandatory}
+.vid{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden}
+.vid > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vid .grad{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,transparent 22%,transparent 58%,rgba(0,0,0,.78) 100%)}
+.ptop{position:absolute;left:0;right:0;top:0;z-index:6;padding:calc(var(--top) + 4px) 12px 0;display:flex;align-items:center;gap:6px;font-size:15px;font-weight:600;pointer-events:none}
+.ptop button{pointer-events:auto;display:flex;align-items:center;gap:4px;padding:6px 8px 6px 2px}
+.vtxt{position:absolute;left:14px;right:78px;bottom:calc(var(--bot) + 86px);z-index:3}
+.vtxt .who{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;margin-bottom:6px}
+.vtxt .who img,.vtxt .who .lg{width:28px;height:28px;border-radius:50%;object-fit:cover}
+.vtxt h4{margin:0 0 4px;font-size:15px;font-weight:700;line-height:1.3;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.vtxt p{margin:0;font-size:12.5px;color:#e6e6e6}
+.vside{position:absolute;right:10px;bottom:calc(var(--bot) + 100px);z-index:3;display:flex;flex-direction:column;gap:18px;align-items:center}
+.vside div{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600}
+.vside svg{width:28px;height:28px;filter:drop-shadow(0 1px 3px rgba(0,0,0,.5))}
+.vbar{position:absolute;left:12px;right:12px;bottom:calc(var(--bot) + 22px);z-index:3;height:46px;border-radius:12px;background:rgba(255,255,255,.16);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600}
+.prog{position:absolute;left:12px;right:12px;bottom:calc(var(--bot) + 76px);height:2px;background:rgba(255,255,255,.25);z-index:3;border-radius:2px;overflow:hidden}
+.prog b{display:block;height:100%;width:0;background:#fff;animation:pg var(--dur,15s) linear infinite}
+@keyframes pg{to{width:100%}}
+/* ad item: the Flick sits above the app's CTA bar, so its own thumbnails stay tappable */
+.vid.ad{background:#000}
+.vid.ad .fslot{position:absolute;left:0;right:0;top:calc(var(--top) + 40px);bottom:calc(var(--bot) + 132px);display:grid;place-items:center}
+.vid.ad .fslot .fhost{border-radius:14px}
+.vid.ad .adhd{position:absolute;left:14px;right:14px;bottom:calc(var(--bot) + 82px);z-index:3;display:flex;align-items:center;gap:9px}
+.vid.ad .adhd .lg{width:34px;height:34px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;font-weight:800;font-size:11px;letter-spacing:.5px}
+.vid.ad .adhd b{display:block;font-size:14px}
+.vid.ad .adhd span{font-size:12px;color:#bdbdbd}
+.vid.ad .vbar{background:#fff;color:#111;font-weight:700}
+.adpill{display:inline-block;font-size:10.5px;font-weight:700;background:rgba(255,255,255,.2);border-radius:4px;padding:1px 5px;margin-left:4px;color:#fff}
+
+/* content feed (swipe up on the carousel) */
+#feed{background:rgba(12,12,14,.62);backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px)}
+#feed .scroll{position:absolute;inset:0;overflow-y:auto;padding:calc(var(--top) + 8px) 12px calc(var(--bot) + 30px)}
+#feed .fh{display:flex;align-items:center;gap:8px;margin:0 0 12px}
+#feed .fh h2{margin:0;font-size:22px;font-weight:700;flex:1}
+#feed .fh button{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center}
+.chips{display:flex;gap:6px;overflow-x:auto;margin:0 -12px 12px;padding:0 12px}
+.chips span{flex:none;font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.12)}
+.chips span.on{background:#fff;color:#111}
+.art{display:flex;gap:12px;padding:10px;border-radius:16px;background:rgba(255,255,255,.08);margin-bottom:8px}
+.art img{width:92px;height:92px;border-radius:12px;object-fit:cover;flex:none}
+.art b{display:block;font-size:14px;line-height:1.3;margin-bottom:6px}
+.art span{font-size:11.5px;color:#bcbcbc}
+.nat{border-radius:18px;background:#fff;color:#111;overflow:hidden;margin:4px 0 10px}
+.nat .hd{display:flex;align-items:center;gap:9px;padding:10px 12px}
+.nat .hd .lg{width:30px;height:30px;border-radius:50%;background:#5a3e2b;color:#fff;display:grid;place-items:center;font-size:10px;font-weight:800}
+.nat .hd b{display:block;font-size:13.5px}
+.nat .hd span{font-size:11.5px;color:#6b6b6b}
+.nat .ft{display:flex;align-items:center;gap:10px;padding:10px 12px 12px}
+.nat .ft p{margin:0;flex:1;font-size:13px;line-height:1.35;color:#333}
+.nat .cta{background:#111;color:#fff}
+</style>
+</head>
+<body>
+<script>
+const IM = {
+  wall:"photo-1552053831-71594a27632d",
+  t1:"photo-1546519638-68e109498ffc", t2:"photo-1507525428034-b723cf961d3e", t3:"photo-1501386761578-eac5c94b800a", t4:"photo-1504674900247-0877df9cc836", t5:"photo-1574629810360-7efbbe195018",
+  a1:"photo-1449824913935-59a10b8d2000", a2:"photo-1500530855697-b586d89ba3ee", a3:"photo-1529156069898-49953e39b3ac", a4:"photo-1517836357463-d25dfeac3438"
+};
+const PLAY_SVG = `<svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>`;
+const VIDS = [
+  { img:IM.t1, who:"Courtside Daily", h:"Rookie guard drops 41 in his first start", p:"Highlights · 2.1M views", dur:"15s" },
+  { ad:"zara" },
+  { img:IM.t2, who:"Wander Weekly", h:"5 beach towns that still feel like a secret", p:"Travel · 864K views", dur:"18s" },
+  { img:IM.t3, who:"Front Row", h:"The surprise guest nobody saw coming", p:"Music · 1.3M views", dur:"16s" },
+  { img:IM.t4, who:"Five Minute Kitchen", h:"The 10 minute dinner everyone is making", p:"Food · 702K views", dur:"14s" }
+];
+const ICON = {
+  heart:`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>`,
+  share:`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M14 5l7 7-7 7M21 12H9a6 6 0 0 0-6 6"/></svg>`,
+  save:`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M6 3h12v18l-6-4-6 4z"/></svg>`,
+  back:`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg>`,
+  close:`<svg width="18" height="18" viewBox="0 0 24 24" stroke="#fff" stroke-width="2.2"><path d="M6 6l12 12M18 6L6 18"/></svg>`,
+  expand:`<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>`
+};
+window.APP = {
+  key:"mplay",
+  title:"Flicks on the M-Play Lock screen",
+  sub:"M-Play",
+  intro:"The Metro lock screen is the first thing a Metro customer sees, dozens of times a day. Here Flicks run in the lock screen carousel, in the vertical video player and in the content feed, all without unlocking the phone.",
+  FORMATS:[
+    { n:"Lock screen carousel", d:"Burger King · plays in the carousel, opens full size on tap", spec:"Display/Native 250x165", run(){ highlight(document.querySelector(".tile.ad")); $("rail").scrollTo({left:0,behavior:"smooth"}); }, on:s => !s.top },
+    { n:"Vertical video player", d:"Zara · between videos in the lock screen player", spec:"Vertical video 540x960 · :15", run(){ openPlayer(1); }, on:s => s.top === "player" },
+    { n:"Content feed native", d:"Aveeno · native card in the lock screen feed", spec:"Display/Native 300x250", run(){ openFeed(true); }, on:s => s.top === "feed" }
+  ],
+  screen(){ return `
+  <div class="lock" id="lock">
+    <img class="wp" src="${U(IM.wall,900,1800)}" alt="">
+    <div class="shade"></div>
+    <div class="clock">09:30</div>
+    <div class="date">Tue, December 8</div>
+    <div class="widgets">
+      <button class="wx" onclick="toast('Weather')"><svg viewBox="0 0 24 24" fill="#ffd54a"><circle cx="12" cy="12" r="5"/></svg>61°</button>
+      <button onclick="openFeed()" aria-label="Offers"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M20 12v8H4v-8M2 7h20v5H2zM12 22V7M12 7S9 2 6.5 3.5 8 7 12 7zm0 0s3-5 5.5-3.5S16 7 12 7z"/></svg></button>
+      <button onclick="toast('Messages')" aria-label="Messages"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></button>
+      <button onclick="toast('Metro by T-Mobile')" aria-label="Metro"><span class="mz">m</span></button>
+    </div>
+    <div class="rail-h"><span>For you</span><button onclick="openFeed()">See all</button></div>
+    <div class="rail noscroll" id="rail"></div>
+    <div class="lockfoot">
+      <button class="ib" onclick="toast('Phone')" aria-label="Phone"><svg viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></button>
+      <div class="sw"><i></i>Swipe up to unlock</div>
+      <button class="ib" onclick="toast('Camera')" aria-label="Camera"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
+    </div>
+  </div>
+
+  <div class="layer fade" id="xp" onclick="if(event.target===this)back()">
+    <div class="card">
+      <div class="hd"><span class="lg">BK</span><div><b>Burger King</b><span>Sponsored</span></div><button class="x" onclick="back()" aria-label="Close">${ICON.close}</button></div>
+      <div id="xpSlot"></div>
+      <div class="ft"><p>Your Whopper, your way. Pick a favourite and order ahead.</p><button class="cta" onclick="ctaFor('bk',$('xp'))">Order now</button></div>
+    </div>
+  </div>
+
+  <div class="layer up" id="player">
+    <div class="ptop"><button onclick="back()">${ICON.back}Back</button></div>
+    <div class="feed noscroll" id="pfeed"></div>
+  </div>
+
+  <div class="layer up" id="feed">
+    <div class="scroll noscroll" id="feedScroll"></div>
+  </div>`; },
+  boot(){
+    $("rail").innerHTML = `
+      <div class="tile ad">${slot("bk",250,141)}
+        <div class="bar" onclick="openXp()"><span class="lg">BK</span>Burger King <em>· Ad</em><span class="ex">${ICON.expand}</span></div></div>
+      ${VIDS.map((v,i) => v.ad ? "" : `<button class="tile" onclick="openPlayer(${i})"><img src="${U(v.img,300,450)}" alt=""><span class="src">${PLAY_SVG}</span><span class="cap">${v.h}</span></button>`).join("")}`;
+    $("xpSlot").innerHTML = slot("bk","100%",206);
+    $("pfeed").innerHTML = VIDS.map((v,i) => v.ad ? `
+      <section class="vid ad" data-i="${i}">
+        <div class="fslot" id="zslot"></div>
+        <div class="adhd"><span class="lg">ZARA</span><div><b>Zara <span class="adpill">Ad</span></b><span>New season jackets</span></div></div>
+        <button class="vbar" onclick="ctaFor('zara',$('player'))">Shop now</button>
+      </section>` : `
+      <section class="vid" data-i="${i}" style="--dur:${v.dur}">
+        <img src="${U(v.img,800,1500)}" alt=""><div class="grad"></div>
+        <div class="vtxt"><div class="who"><img src="${U(v.img,80,80)}" alt="">${v.who}</div><h4>${v.h}</h4><p>${v.p}</p></div>
+        <div class="vside"><div>${ICON.heart}12K</div><div>${ICON.save}Save</div><div>${ICON.share}Share</div></div>
+        <div class="prog"><b></b></div>
+        <button class="vbar" onclick="toast('Opens the full video')">Watch full video</button>
+      </section>`).join("");
+    sizeZara();
+    addEventListener("resize", sizeZara);
+    $("feedScroll").innerHTML = `
+      <div class="fh"><button onclick="back()" aria-label="Back">${ICON.back}</button><h2>For you</h2></div>
+      <div class="chips noscroll"><span class="on">Top stories</span><span>Sports</span><span>Entertainment</span><span>Deals</span><span>Local</span></div>
+      ${art(IM.a1,"City council approves new late night bus routes","Metro News · 2h")}
+      <div class="nat" id="aveenoCard">
+        <div class="hd"><span class="lg">AV</span><div><b>Aveeno</b><span>Sponsored</span></div></div>
+        ${slot("aveeno","100%","calc((min(100vw,390px) - 24px))")}
+        <div class="ft"><p>Daily hydration for every skin and hair type. Find yours.</p><button class="cta" onclick="ctaFor('aveeno',$('feed'))">Shop now</button></div>
+      </div>
+      ${art(IM.a2,"The best scenic drives to take before winter","Travel · 4h")}
+      ${art(IM.a3,"Group chats are getting a big upgrade this month","Tech · 5h")}
+      ${art(IM.a4,"A 20 minute workout you can do at home","Health · 6h")}`;
+  }
+};
+function art(img,h,s){ return `<div class="art" onclick="toast('Opens the story')"><img src="${U(img,200,200)}" alt=""><div><b>${h}</b><span>${s}</span></div></div>`; }
+/* The Zara Flick is 9:16: size it to the space between the player header and the CTA bar. */
+function sizeZara(){
+  const el = $("zslot"); if(!el) return;
+  const box = el.getBoundingClientRect(); const W = $("screen").clientWidth;
+  const availH = el.clientHeight || ($("screen").clientHeight - 260);
+  const w = Math.min(W - 24, Math.round(availH * 9/16)), h = Math.round(w * 16/9);
+  if(!el.firstChild){ el.innerHTML = slot("zara", w, h); observeAll(el); }
+  else { const fh = el.querySelector(".fhost"); fh.style.width = w+"px"; fh.style.height = h+"px"; }
+}
+function openXp(){ openLayer("xp"); }
+function openPlayer(i){ openLayer("player"); sizeZara(); requestAnimationFrame(() => { const t = document.querySelector(`#pfeed .vid[data-i="${i}"]`); $("pfeed").scrollTop = t ? t.offsetTop : 0; }); }
+function openFeed(focusAd){ openLayer("feed"); $("feedScroll").scrollTop = 0; if(focusAd) setTimeout(() => highlight($("aveenoCard")), 350); }
+</script>
+<script src="../assets/flicks.js"></script>
+</body>
+</html>

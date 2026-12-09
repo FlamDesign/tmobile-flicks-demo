@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MetroZone × Flicks (concept)</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/flicks.css">
+<style>
+/* ================= MetroZone skin (Metro by T-Mobile, Android, dark) ================= */
+:root{--mz:#9b5cff}
+#screen{background:#000}
+.app{position:absolute;inset:0;background:#000;color:#fff}
+.hdr{position:absolute;left:0;right:0;top:0;z-index:20;background:#000;padding:calc(var(--top) + 2px) 12px 0}
+.hrow{display:flex;align-items:center;gap:8px;height:44px}
+.logo{font-weight:800;font-size:21px;letter-spacing:-.6px}
+.logo b{color:var(--mz);font-weight:800}
+.wx{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;border:1px solid #3a3a3a;border-radius:999px;padding:4px 10px}
+.wx i{width:12px;height:12px;border-radius:50%;background:#ffcd3c;display:inline-block}
+.ham{width:34px;height:34px;display:grid;place-items:center}
+.tabs{display:flex;gap:18px;overflow-x:auto;padding:4px 2px 0;border-bottom:1px solid #1f1f1f}
+.tabs span{flex:none;font-size:14px;font-weight:600;color:#9a9a9a;padding:8px 0 9px}
+.tabs span.on{color:#fff;border-bottom:2px solid var(--mz)}
+.scroll{position:absolute;left:0;right:0;top:calc(var(--top) + 90px);bottom:calc(var(--bot) + 58px);overflow-y:auto;padding:10px 10px 20px}
+.big{display:block;width:100%;text-align:left;border-radius:14px;overflow:hidden;background:#111;margin-bottom:10px}
+.big img{width:100%;height:200px;object-fit:cover}
+.big div{padding:10px 12px 12px}
+.big small{display:block;font-size:11px;color:#a7a7a7;margin-bottom:5px}
+.big b{display:block;font-size:17px;line-height:1.28}
+.sm{display:flex;gap:12px;width:100%;text-align:left;padding:10px 2px;border-bottom:1px solid #1a1a1a;align-items:center}
+.sm div{flex:1}
+.sm small{display:block;font-size:11px;color:#9a9a9a;margin-bottom:4px}
+.sm b{display:block;font-size:14px;line-height:1.3;font-weight:600}
+.sm img{width:86px;height:86px;border-radius:10px;object-fit:cover;flex:none}
+.lbl{font-size:10.5px;color:#8b8b8b;letter-spacing:.6px;text-transform:uppercase;margin:6px 2px 5px}
+.nat{border-radius:14px;overflow:hidden;background:#161616;margin:0 0 12px;border:1px solid #232323}
+.nat .hd{display:flex;align-items:center;gap:9px;padding:10px 12px}
+.nat .hd .lg{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:800;color:#fff}
+.nat .hd b{display:block;font-size:13.5px}
+.nat .hd span{font-size:11.5px;color:#9a9a9a}
+.nat .ft{display:flex;align-items:center;gap:10px;padding:10px 12px 12px}
+.nat .ft p{margin:0;flex:1;font-size:13px;line-height:1.35;color:#d6d6d6}
+.cta{flex:none;background:var(--mz);color:#fff;font-weight:700;font-size:13.5px;padding:9px 15px;border-radius:999px}
+.sechd{font-size:16px;font-weight:700;margin:18px 2px 8px}
+.nav{position:absolute;left:0;right:0;bottom:0;z-index:20;height:calc(58px + var(--bot));padding-bottom:var(--bot);background:#0b0b0b;border-top:1px solid #1d1d1d;display:flex}
+.nav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:600;color:#8a8a8a}
+.nav button.on{color:#fff}
+.nav svg{width:22px;height:22px}
+
+/* interstitial: 9:16 Flick full screen */
+#inter{background:#000}
+#inter .it{position:absolute;left:0;right:0;top:calc(var(--top) + 4px);z-index:4;display:flex;align-items:center;justify-content:space-between;padding:0 12px;font-size:12px;color:#ccc}
+#inter .it .adl{background:rgba(255,255,255,.18);border-radius:4px;padding:2px 6px;font-weight:700;color:#fff}
+#inter .it .x{min-width:34px;height:34px;border-radius:999px;background:rgba(40,40,40,.85);display:grid;place-items:center;font-size:13px;font-weight:700;color:#fff;padding:0 10px}
+#inter .fs{position:absolute;left:0;right:0;top:calc(var(--top) + 46px);bottom:calc(var(--bot) + 84px);display:grid;place-items:center}
+#inter .fhost{border-radius:12px}
+#inter .bt{position:absolute;left:12px;right:12px;bottom:calc(var(--bot) + 18px);display:flex;align-items:center;gap:10px}
+#inter .bt .lg{width:38px;height:38px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;font-weight:900;font-size:12px}
+#inter .bt div{flex:1}
+#inter .bt b{display:block;font-size:14.5px}
+#inter .bt span{font-size:12px;color:#aaa}
+#inter .bt .cta{background:#fff;color:#111}
+
+/* article */
+#article{background:#000;color:#fff}
+#article .ah{position:absolute;left:0;right:0;top:0;z-index:2;background:#000;padding:calc(var(--top) + 2px) 8px 6px;display:flex;align-items:center;gap:6px;border-bottom:1px solid #1d1d1d;font-weight:600;font-size:14px}
+#article .ab{position:absolute;left:0;right:0;top:calc(var(--top) + 46px);bottom:0;overflow:auto;padding:14px 14px 40px}
+#article .hero{width:100%;height:210px;object-fit:cover;border-radius:12px}
+#article h1{font-size:22px;line-height:1.25;margin:14px 0 8px}
+#article .by{font-size:12px;color:#9a9a9a;margin-bottom:12px}
+#article p{font-size:15px;line-height:1.62;color:#dcdcdc}
+.os{margin:16px 0;border-top:1px solid #222;border-bottom:1px solid #222;padding:10px 0 12px}
+.os .lbl{text-align:center;margin:0 0 8px}
+.os .fhost{border-radius:10px;margin:0 auto}
+.os .ft{display:flex;align-items:center;gap:10px;margin-top:10px}
+.os .ft p{margin:0;flex:1;font-size:13px;line-height:1.35;color:#ccc}
+</style>
+</head>
+<body>
+<script>
+const IM = {
+  b1:"photo-1546519638-68e109498ffc", b2:"photo-1574629810360-7efbbe195018", b3:"photo-1517649763962-0c623066013b",
+  n1:"photo-1449824913935-59a10b8d2000", n2:"photo-1504674900247-0877df9cc836", n3:"photo-1501386761578-eac5c94b800a", n4:"photo-1485846234645-a62644f84728",
+  n5:"photo-1500530855697-b586d89ba3ee", n6:"photo-1529156069898-49953e39b3ac", n7:"photo-1517836357463-d25dfeac3438"
+};
+const STORIES = [
+  [IM.b1,"Lakers probable starting lineup for Game 2 of the Western Conference Finals","Sports Wire · 1h"],
+  [IM.n1,"New late night bus routes start Monday in five cities","Metro News · 2h"],
+  [IM.n2,"Cheap weeknight dinners that taste like takeout","Food & Home · 3h"],
+  [IM.b2,"Rookie striker scores twice in stoppage time to steal the derby","Sports Wire · 3h"],
+  [IM.n3,"Surprise reunion tour adds 20 more dates","Music Daily · 4h"],
+  [IM.n4,"The 12 movies everyone will be talking about this month","Screen Report · 5h"],
+  [IM.n5,"Cheap road trips you can take this weekend","Travel · 6h"],
+  [IM.n6,"How to split a phone bill with friends without the drama","Money · 7h"],
+  [IM.n7,"A 15 minute workout for busy mornings","Health · 8h"]
+];
+const I = {
+  back:`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg>`,
+  x:`<svg width="16" height="16" viewBox="0 0 24 24" stroke="#fff" stroke-width="2.4"><path d="M6 6l12 12M18 6L6 18"/></svg>`
+};
+window.APP = {
+  key:"metrozone",
+  title:"Flicks in MetroZone",
+  sub:"MetroZone",
+  intro:"MetroZone is the news and entertainment home for Metro customers. Here Flicks run as native cards in the feed, as a full-screen interstitial when a story opens and as outstream video inside the article.",
+  FORMATS:[
+    { n:"Feed native", d:"General Mills · native card in the For You feed", spec:"Display/Native 300x250", run(){ toCard("gmCard"); }, on:s => !s.top && seen("gmCard") },
+    { n:"Interstitial", d:"Ram · full screen when a story opens", spec:"Interstitial 320x480", run(){ openStory(0, false); }, on:s => s.top === "inter" },
+    { n:"Outstream video in article", d:"Under Armour · plays inside the story", spec:"Outstream 300x250 · :15, can be skippable", run(){ openStory(1, true); }, on:s => s.top === "article" },
+    { n:"Feed native", d:"Ulta Beauty · native card further down the feed", spec:"Display/Native 300x250", run(){ toCard("ultaCard"); }, on:s => !s.top && seen("ultaCard") }
+  ],
+  screen(){ return `
+  <div class="app">
+    <div class="hdr">
+      <div class="hrow"><span class="logo">metro<b>Zone</b></span><span class="wx"><i></i>67°F</span>
+        <button class="ham" onclick="toast('Menu')" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" stroke="#fff" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+      <div class="tabs noscroll"><span class="on">For You</span><span>News</span><span>Sports</span><span>Entertainment</span><span>Deals</span><span>Local</span></div>
+    </div>
+    <div class="scroll noscroll" id="home"></div>
+    <nav class="nav">
+      <button class="on" onclick="toCard()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 10.5L12 4l8 6.5V20h-5v-5H9v5H4z"/></svg>Home</button>
+      <button onclick="toast('Discover')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Discover</button>
+      <button onclick="toast('Videos')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9v6l5-3z" fill="currentColor"/></svg>Videos</button>
+      <button onclick="toast('Saved')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Saved</button>
+    </nav>
+  </div>
+
+  <div class="layer fade" id="inter">
+    <div class="it"><span class="adl">Ad</span><button class="x" id="interX" onclick="closeInter()">5</button></div>
+    <div class="fs" id="interSlot"></div>
+    <div class="bt"><span class="lg">RAM</span><div><b>Ram 1500</b><span>Sponsored</span></div><button class="cta" onclick="ctaFor('ram',$('inter'))">Build yours</button></div>
+  </div>
+
+  <div class="layer" id="article">
+    <div class="ah"><button onclick="back()" style="width:36px;height:36px;display:grid;place-items:center">${I.back}</button><span id="artSrc"></span></div>
+    <div class="ab noscroll" id="artBody"></div>
+  </div>`; },
+  boot(){
+    const S = STORIES;
+    $("home").innerHTML = `
+      ${big(0)}
+      <div class="lbl">Sponsored</div>
+      <div class="nat" id="gmCard">
+        <div class="hd"><span class="lg" style="background:#1d4f9c">GM</span><div><b>General Mills</b><span>Sponsored</span></div></div>
+        ${slot("gm","100%","calc(min(100vw,390px) - 22px)")}
+        <div class="ft"><p>Lucky Charms, Cheerios or Cinnamon Toast Crunch? Pick your morning.</p><button class="cta" onclick="ctaFor('gm',$('home'))">See more</button></div>
+      </div>
+      ${small(1)}${small(2)}
+      <div class="sechd">Sports</div>
+      ${big(3)}
+      <div class="sechd">Entertainment</div>
+      ${small(4)}${small(5)}
+      <div class="lbl">Sponsored</div>
+      <div class="nat" id="ultaCard">
+        <div class="hd"><span class="lg" style="background:#f26b2a">U</span><div><b>Ulta Beauty</b><span>Sponsored</span></div></div>
+        ${slot("ulta","100%","calc(min(100vw,390px) - 22px)")}
+        <div class="ft"><p>Matte, satin or gloss. Find your shade.</p><button class="cta" onclick="ctaFor('ulta',$('home'))">Shop now</button></div>
+      </div>
+      ${small(6)}${small(7)}${small(8)}`;
+    addEventListener("resize", sizeInter);
+  },
+  onClose(id){ if(id === "inter") clearInterval(interT); }
+};
+function big(i){ const s = STORIES[i]; return `<button class="big" onclick="openStory(${i})"><img src="${U(s[0],800,420)}" alt=""><div><small>${s[2]}</small><b>${s[1]}</b></div></button>`; }
+function small(i){ const s = STORIES[i]; return `<button class="sm" onclick="openStory(${i})"><div><small>${s[2]}</small><b>${s[1]}</b></div><img src="${U(s[0],200,200)}" alt=""></button>`; }
+function seen(id){ const el = $(id), sc = $("home"); if(!el || !sc) return false; const r = el.getBoundingClientRect(), p = sc.getBoundingClientRect(); return r.top < p.bottom - 80 && r.bottom > p.top + 80; }
+function toCard(id){ const sc = $("home"); if(!id){ sc.scrollTo({top:0,behavior:"smooth"}); return; } const el = $(id); sc.scrollTo({ top: el.offsetTop - 30, behavior:"smooth" }); setTimeout(() => { highlight(el); markFmt(); }, 450); }
+document.addEventListener("scroll", () => markFmt(), true);
+function sizeInter(){
+  const el = $("interSlot"); if(!el) return; const W = $("screen").clientWidth - 16, H = el.clientHeight || ($("screen").clientHeight - 220);
+  const w = Math.min(W, Math.round(H * 9/16)), h = Math.round(w * 16/9);
+  if(!el.firstChild){ el.innerHTML = slot("ram", w, h); observeAll(el); } else { const f = el.querySelector(".fhost"); f.style.width = w+"px"; f.style.height = h+"px"; }
+}
+let interT;
+function openStory(i, skipInter){
+  const s = STORIES[i];
+  const W = Math.min($("screen").clientWidth - 28, 362);
+  $("artSrc").textContent = s[2].split(" · ")[0];
+  $("artBody").innerHTML = `<img class="hero" src="${U(s[0],800,420)}" alt=""><h1>${s[1]}</h1><div class="by">${s[2]}</div>
+    <p>This is a sample story inside the MetroZone concept demo. Stories like this are where Metro customers spend their time in the app, every day.</p>
+    <div class="os" id="uaBlock"><div class="lbl">Advertisement</div>${slot("ua", W, W)}
+      <div class="ft"><p><b>Under Armour</b> · HeatGear Elite Crop Mock, in three colors.</p><button class="cta" onclick="ctaFor('ua',$('article'))">Shop now</button></div></div>
+    <p>Outstream video plays inside the article as the reader scrolls past it. As a Flick, the reader can switch colors in the video itself, without leaving the story.</p>
+    <p>The rest of the story continues here.</p>`;
+  openLayer("article");
+  $("artBody").scrollTop = 0;
+  if(skipInter){ setTimeout(() => { const b = $("uaBlock"); $("artBody").scrollTo({ top: b.offsetTop - 60, behavior:"smooth" }); highlight(b); }, 300); return; }
+  openLayer("inter"); sizeInter();
+  let n = 5; $("interX").textContent = n; clearInterval(interT);
+  interT = setInterval(() => { n--; if(n > 0) $("interX").textContent = n; else { clearInterval(interT); $("interX").innerHTML = I.x; } }, 1000);
+}
+function closeInter(){ if($("interX").textContent.trim()) { toast("You can close the ad in a moment"); return; } back(); }
+</script>
+<script src="../assets/flicks.js"></script>
+</body>
+</html>

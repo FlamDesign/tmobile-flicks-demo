@@ -1,0 +1,93 @@
+/* Shared shell for the T-Ads Mobile Media x Flicks concept demos (MetroZone, M-Play Lock screen, T-Play). */
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#07060a;color:#fff;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+img{display:block}
+:root{--mag:#e20074;--mag2:#ff3fa3;--top:44px;--bot:0px}
+
+/* ---------- desktop stage: notes on the left, framed phone on the right ---------- */
+#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;gap:56px;padding:24px;background:radial-gradient(1200px 760px at 72% 42%,#3a0623 0%,#0b0609 58%,#060507 100%)}
+#side{width:340px;flex:none;align-self:center;max-height:100%;overflow:auto}
+#side .brandline{display:flex;align-items:center;gap:10px;font-weight:700;font-size:13px;letter-spacing:.4px;text-transform:uppercase;color:#f3c3dc}
+#side .brandline i{width:10px;height:10px;border-radius:2px;background:var(--mag);display:inline-block}
+#side h1{font-size:30px;line-height:1.12;margin:12px 0 10px;font-weight:800;letter-spacing:-.4px}
+#side p{color:#b9b0b6;font-size:14.5px;line-height:1.5;margin:0 0 18px}
+.flist{display:flex;flex-direction:column;gap:8px}
+.fitem{display:flex;gap:12px;align-items:center;text-align:left;width:100%;padding:11px 13px;border-radius:14px;background:#151216;border:1px solid #2a2229;transition:.2s}
+.fitem:hover{border-color:#5a2b45;background:#1b1419}
+.fitem.on{border-color:var(--mag);background:#2a0c1d}
+.fitem i{font-style:normal;flex:none;width:24px;height:24px;border-radius:50%;background:#2e2630;display:grid;place-items:center;font-size:12px;font-weight:700}
+.fitem.on i{background:var(--mag)}
+.fitem b{display:block;font-size:14px;font-weight:650}
+.fitem span{display:block;font-size:12px;color:#a99ea6;margin-top:2px;line-height:1.35}
+.fitem small{display:block;font-size:11px;color:#f08cc0;margin-top:3px;font-weight:600;letter-spacing:.2px}
+.apps{display:flex;gap:6px;margin:18px 0 0;flex-wrap:wrap}
+.apps a{font-size:12px;font-weight:600;padding:6px 10px;border-radius:999px;background:#1a1519;border:1px solid #2e252c;color:#d9ccd4}
+.apps a.on{background:var(--mag);border-color:var(--mag);color:#fff}
+.concept{margin-top:16px;font-size:12px;color:#8a7f87;line-height:1.5}
+.concept b{color:#d8cdd4;font-weight:600}
+
+#deviceWrap{position:relative;flex:none}
+#device{position:absolute;left:0;top:0;width:412px;height:868px;border-radius:52px;padding:11px;background:#0b0b0c;box-shadow:0 0 0 2px #2d2b2e,0 0 0 8px #141315,0 40px 120px rgba(0,0,0,.65);transform-origin:0 0}
+#device::after{content:"";position:absolute;top:24px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#000;box-shadow:0 0 0 2px #151515;z-index:300}
+#screen{position:relative;width:390px;height:846px;border-radius:42px;overflow:hidden;background:#000;isolation:isolate}
+
+/* ---------- phone: the page is the app ---------- */
+body.mobile{--top:calc(env(safe-area-inset-top) + 50px);--bot:env(safe-area-inset-bottom)}
+body.mobile #stage{display:block;padding:0;background:#000}
+body.mobile #side{display:none}
+body.mobile #deviceWrap{width:100%!important;height:100%!important}
+body.mobile #device{position:relative;width:100%;height:100%;border-radius:0;padding:0;box-shadow:none;transform:none!important;background:#000}
+body.mobile #device::after{display:none}
+body.mobile #screen{width:100%;height:100%;border-radius:0}
+body.mobile .sbar{display:none}
+
+/* Android status bar (desktop frame only) */
+.sbar{position:absolute;top:0;left:0;right:0;height:40px;z-index:250;display:flex;align-items:center;justify-content:space-between;padding:6px 26px 0 30px;font-weight:600;font-size:13.5px;pointer-events:none;color:var(--sbc,#fff)}
+.sbar .ic{display:flex;gap:6px;align-items:center}
+.sbar svg{fill:currentColor}
+
+/* Explore Flicks: pill on phones */
+#fmtBtn{display:none}
+body.mobile #fmtBtn{display:flex;position:fixed;z-index:9000;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 8px);align-items:center;gap:7px;padding:7px 13px;border-radius:999px;background:rgba(226,0,116,.97);font-weight:700;font-size:13px;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.3);color:#fff}
+#fmtBtn em{font-style:normal;background:#fff;color:#a0005a;border-radius:999px;padding:0 7px;font-size:12px}
+#sheetFmt{position:fixed;inset:0;z-index:9500;display:none;background:rgba(0,0,0,.55)}
+#sheetFmt.on{display:block}
+#sheetFmt .in{position:absolute;left:0;right:0;bottom:0;background:#141114;border-radius:22px 22px 0 0;padding:16px 14px calc(18px + env(safe-area-inset-bottom));max-height:84%;overflow:auto;color:#fff}
+#sheetFmt .grab{width:40px;height:4px;border-radius:4px;background:#4a3f47;margin:0 auto 12px}
+#sheetFmt h3{margin:0 0 2px;font-size:18px}
+#sheetFmt .sub{font-size:12.5px;color:#a99ea6;margin-bottom:12px}
+
+/* ---------- Flick slots ---------- */
+.fhost{position:relative;overflow:hidden;background:#111;flex:none}
+.fhost iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#111}
+.fstate{position:absolute;inset:0;display:grid;place-items:center;z-index:2;pointer-events:none;transition:opacity .4s}
+.fstate.load::after{content:"";width:26px;height:26px;border-radius:50%;border:3px solid rgba(255,255,255,.2);border-top-color:#fff;animation:spin 1s linear infinite}
+.fstate.hide{opacity:0}
+.fstate.err{background:#1a0f10;color:#ffb3b3;font-size:12px;padding:14px;text-align:center;pointer-events:auto}
+@keyframes spin{to{transform:rotate(360deg)}}
+.fwarn{position:absolute;left:8px;right:8px;bottom:8px;z-index:4;font-size:11px;background:#ffd23f;color:#111;border-radius:8px;padding:5px 8px;font-weight:600}
+.pulse{animation:pulse 1.4s ease 2}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(226,0,116,.85)}70%{box-shadow:0 0 0 12px rgba(226,0,116,0)}100%{box-shadow:0 0 0 0 rgba(226,0,116,0)}}
+
+/* layers (interstitials, players, article pages) */
+.layer{position:absolute;inset:0;z-index:100;display:none}
+.layer.on{display:block}
+.layer.up.on{animation:up .32s cubic-bezier(.2,.8,.2,1)}
+.layer.fade.on{animation:fade .25s ease}
+@keyframes up{from{transform:translateY(100%)}to{transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+
+/* exit fallback, only used when the browser blocks a new tab */
+#exitSheet{position:absolute;inset:0;z-index:400;display:none;background:rgba(0,0,0,.5)}
+#exitSheet.on{display:block}
+#exitSheet .in{position:absolute;left:12px;right:12px;bottom:calc(16px + var(--bot));background:#fff;color:#111;border-radius:20px;padding:16px}
+#exitSheet b{display:block;font-size:15px;margin-bottom:2px}
+#exitSheet span{display:block;font-size:13px;color:#666;margin-bottom:12px;word-break:break-all}
+#exitSheet a{display:block;text-align:center;background:var(--mag);color:#fff;font-weight:700;padding:12px;border-radius:999px}
+
+.toast{position:absolute;left:50%;bottom:calc(96px + var(--bot));transform:translateX(-50%);z-index:420;background:rgba(30,26,30,.95);color:#fff;font-size:13px;padding:9px 14px;border-radius:999px;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1}
+.noscroll::-webkit-scrollbar{display:none}
+.noscroll{scrollbar-width:none}
