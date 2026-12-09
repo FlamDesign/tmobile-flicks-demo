@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/flicks.css?v=1796784983">
+<link rel="stylesheet" href="../assets/flicks.css?v=1796785268">
 <style>
 /* ================= T-Play skin (T-Mobile, Android, light) ================= */
 #screen{--sbc:#111;background:#fff}
@@ -128,9 +128,14 @@ const BODY = {
   13:["Voting closes in two weeks, and three films are clear favorites in the top categories.","A small independent drama has picked up momentum after a run of critics' awards.","Several first-time nominees are expected this year, especially in the acting categories."],
   14:["The cast spent three months filming in a single small town, and most of the extras were locals.","Several of the funniest scenes were improvised on the day and kept in the final cut.","The film has already passed its opening-weekend target and is heading for a second week at number one."]
 };
+const ADS = {
+  gucci: { line:"The new collection" },
+  zara:  { line:"New in: bomber jackets" }
+};
 const VIDS = [
-  { img:IM.v1, who:"Style Edit", h:"Three ways to wear one midi dress", p:"Fashion · 914K views" },
   { ad:"gucci" },
+  { img:IM.v1, who:"Style Edit", h:"Three ways to wear one midi dress", p:"Fashion · 914K views" },
+  { ad:"zara" },
   { img:IM.v2, who:"Red Carpet Daily", h:"Every look from last night's premiere", p:"Celebrity · 1.6M views" },
   { img:IM.v3, who:"Five Minute Kitchen", h:"The dinner trick chefs swear by", p:"Food · 702K views" },
   { img:IM.v4, who:"Courtside Daily", h:"Buzzer beater of the season?", p:"Sports · 2.4M views" }
@@ -154,7 +159,7 @@ window.APP = {
   sub:"T-Play",
   FORMATS:[
     { n:"Top Stories native", b:"Samsung", spec:"Display/Native 300x250", run(){ toTop("samsungCard"); }, on:s => !s.top && seen("samsungCard") },
-    { n:"Latest Videos vertical video", b:"Gucci", spec:"Vertical video 540x960 · :15", run(){ openWatch(1); }, on:s => s.top === "watch" },
+    { n:"Latest Videos vertical video", b:"Gucci, Zara", spec:"Vertical video 540x960 · :15", run(){ openWatch(0); }, on:s => s.top === "watch" },
     { n:"Entertainment native", b:"Cayman Islands", spec:"Display/Native 300x250", run(){ toTop("caymanCard"); }, on:s => !s.top && seen("caymanCard") },
     { n:"Interstitial", b:"Coach", spec:"Interstitial 320x480", run(){ openStory(0); }, on:s => s.top === "inter" }
   ],
@@ -209,16 +214,16 @@ window.APP = {
     $("interSlot").innerHTML = "";
     $("wfeed").innerHTML = VIDS.map((v,i) => v.ad ? `
       <section class="vid ad" data-i="${i}">
-        <div class="fslot" id="gslot"></div>
-        <div class="adhd">${logo("gucci")}<div><b>Gucci <span class="adpill">Ad</span></b><span>The new collection</span></div></div>
-        <button class="vbar" onclick="ctaFor('gucci',$('watch'))">Shop now</button>
+        <div class="fslot" id="tall-${v.ad}"></div>
+        <div class="adhd">${logo(v.ad)}<div><b>${FL[v.ad].name} <span class="adpill">Ad</span></b><span>${ADS[v.ad].line}</span></div></div>
+        <button class="vbar" onclick="ctaFor('${v.ad}',this.closest('.vid'))">Shop now</button>
       </section>` : `
       <section class="vid" data-i="${i}">
         <img src="${U(v.img,800,1500)}" alt=""><div class="grad"></div>
         <div class="vtxt"><div class="who"><img src="${U(v.img,80,80)}" alt="">${v.who}</div><h4>${v.h}</h4><p>${v.p}</p></div>
         <div class="vside"><div>${I.heart}18K</div><div>${I.save}Save</div><div>${I.share}Share</div></div>
       </section>`).join("");
-    addEventListener("resize", () => { sizeTall("gslot","gucci"); sizeInter(); });
+    addEventListener("resize", () => { sizeAllTall(); sizeInter(); });
   },
   onClose(id){ if(id === "inter") clearInterval(interT); }
 };
@@ -237,7 +242,8 @@ function sizeInter(){
   const s = Math.max(200, Math.min(W, H));
   if(!el.firstChild){ el.innerHTML = slot("coach", s, s); observeAll(el); } else { const f = el.querySelector(".fhost"); f.style.width = s+"px"; f.style.height = s+"px"; }
 }
-function openWatch(i){ openLayer("watch"); sizeTall("gslot","gucci"); requestAnimationFrame(() => { const t = document.querySelector(`#wfeed .vid[data-i="${i}"]`); $("wfeed").scrollTop = t ? t.offsetTop : 0; }); }
+function sizeAllTall(){ VIDS.forEach(v => v.ad && sizeTall("tall-"+v.ad, v.ad)); }
+function openWatch(i){ openLayer("watch"); sizeAllTall(); requestAnimationFrame(() => { const t = document.querySelector(`#wfeed .vid[data-i="${i}"]`); $("wfeed").scrollTop = t ? t.offsetTop : 0; }); }
 let interT, pendingStory = 0;
 function openStory(i){
   pendingStory = i;
@@ -250,6 +256,6 @@ function openStory(i){
 }
 function closeInter(){ if($("interX").textContent.trim()) { toast("You can close the ad in a moment"); return; } back(); }
 </script>
-<script src="../assets/flicks.js?v=1796784983"></script>
+<script src="../assets/flicks.js?v=1796785268"></script>
 </body>
 </html>
