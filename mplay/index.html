@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>M-Play Lock screen × Flicks (concept)</title>
+<title>M-Play Lock screen × Flicks</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Roboto+Flex:opsz,wght@8..144,200;8..144,300;8..144,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/flicks.css?v=1796784879">
+<link rel="stylesheet" href="../assets/flicks.css?v=1796784983">
 <style>
 /* ================= M-Play Lock screen skin (Metro, Android) ================= */
 .lock{position:absolute;inset:0;overflow:hidden;background:#222}
@@ -140,7 +140,7 @@ const ICON = {
 };
 window.APP = {
   key:"mplay",
-  sub:"M-Play",
+  sub:"M-Play Lock screen",
   FORMATS:[
     { n:"Lock screen carousel", b:"Burger King, Red Bull, Nike, Mercedes-Benz, Aveeno", spec:"Display/Native 250x165", run(){ highlight($("rail")); $("rail").scrollTo({left:0,behavior:"smooth"}); }, on:s => !s.top },
     { n:"Vertical video player", b:"Zara runway", spec:"Vertical video 540x960 · :15", run(){ openPlayer(1); }, on:s => s.top === "player" },
@@ -236,6 +236,6 @@ function openXp(i){
 function openPlayer(i){ openLayer("player"); sizeZara(); requestAnimationFrame(() => { const t = document.querySelector(`#pfeed .vid[data-i="${i}"]`); $("pfeed").scrollTop = t ? t.offsetTop : 0; }); }
 function openFeed(focusAd){ openLayer("feed"); $("feedScroll").scrollTop = 0; if(focusAd) setTimeout(() => highlight($("natCard")), 350); }
 </script>
-<script src="../assets/flicks.js?v=1796784879"></script>
+<script src="../assets/flicks.js?v=1796784983"></script>
 </body>
 </html>

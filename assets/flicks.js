@@ -260,6 +260,7 @@ const SBAR = `<div class="sbar"><span>9:30</span><span class="ic"><svg width="16
 function shell(){
   document.body.insertAdjacentHTML("afterbegin", `
   <div id="stage">
+    <h1 id="appTitle">${APP.sub}</h1>
     <div id="deviceWrap"><div id="device"><div id="screen">
       ${SBAR}
       ${typeof APP.screen === "function" ? APP.screen() : APP.screen}

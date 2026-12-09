@@ -95,3 +95,6 @@ body.mobile #fmtBtn{display:flex;position:fixed;z-index:9000;left:50%;transform:
 .noscroll{scrollbar-width:none}
 
 img.lg{object-fit:cover;background:#fff;border:1px solid rgba(0,0,0,.08)}
+
+#appTitle{position:fixed;left:32px;top:22px;margin:0;font-size:22px;font-weight:800;letter-spacing:-.3px;color:#fff;z-index:10}
+body.mobile #appTitle{display:none}
