@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Roboto+Flex:opsz,wght@8..144,200;8..144,300;8..144,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/flicks.css?v=1796784552">
+<link rel="stylesheet" href="../assets/flicks.css?v=1796784620">
 <style>
 /* ================= M-Play Lock screen skin (Metro, Android) ================= */
 .lock{position:absolute;inset:0;overflow:hidden;background:#222}
@@ -76,9 +76,9 @@
 @keyframes pg{to{width:100%}}
 /* ad item: the Flick sits above the app's CTA bar, so its own thumbnails stay tappable */
 .vid.ad{background:#000}
-.vid.ad .fslot{position:absolute;left:0;right:0;top:calc(var(--top) + 40px);bottom:calc(var(--bot) + 74px);display:grid;place-items:center}
+.vid.ad .fslot{position:absolute;left:0;right:0;top:calc(var(--top) + 40px);bottom:calc(var(--bot) + 132px);display:grid;place-items:center}
 .vid.ad .fslot .fhost{border-radius:14px}
-.vid.ad .adhd{position:absolute;left:14px;right:14px;bottom:calc(var(--bot) + 22px);z-index:3;display:flex;align-items:center;gap:9px}
+.vid.ad .adhd{position:absolute;left:14px;right:14px;bottom:calc(var(--bot) + 80px);z-index:3;display:flex;align-items:center;gap:9px}
 .vid.ad .adhd .lg{width:36px;height:36px;border-radius:50%}
 .vid.ad .adhd b{display:block;font-size:14px}
 .vid.ad .adhd span{font-size:12px;color:#bdbdbd}
@@ -125,7 +125,7 @@ const RAIL = [
 const PLAY_SVG = `<svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>`;
 const VIDS = [
   { img:IM.t1, who:"Courtside Daily", h:"Rookie guard drops 41 in his first start", p:"Highlights · 2.1M views", dur:"15s" },
-  { ad:"zaramulti" },
+  { ad:"zararunway" },
   { img:IM.t2, who:"Wander Weekly", h:"5 beach towns that still feel like a secret", p:"Travel · 864K views", dur:"18s" },
   { img:IM.t3, who:"Front Row", h:"The surprise guest nobody saw coming", p:"Music · 1.3M views", dur:"16s" },
   { img:IM.t4, who:"Five Minute Kitchen", h:"The 10 minute dinner everyone is making", p:"Food · 702K views", dur:"14s" }
@@ -143,7 +143,7 @@ window.APP = {
   sub:"M-Play",
   FORMATS:[
     { n:"Lock screen carousel", b:"Burger King, Red Bull, Nike, Mercedes-Benz, Aveeno", spec:"Display/Native 250x165", run(){ highlight($("rail")); $("rail").scrollTo({left:0,behavior:"smooth"}); }, on:s => !s.top },
-    { n:"Vertical video player", b:"Zara", spec:"Vertical video 540x960 · :15", run(){ openPlayer(1); }, on:s => s.top === "player" },
+    { n:"Vertical video player", b:"Zara runway", spec:"Vertical video 540x960 · :15", run(){ openPlayer(1); }, on:s => s.top === "player" },
     { n:"Content feed native", b:"Cadillac", spec:"Display/Native 300x250", run(){ openFeed(true); }, on:s => s.top === "feed" }
   ],
   screen(){ return `
@@ -191,6 +191,7 @@ window.APP = {
       <section class="vid ad" data-i="${i}">
         <div class="fslot" id="zslot"></div>
         <div class="adhd">${logo("zara")}<div><b>Zara <span class="adpill">Ad</span></b><span>New in: the winter edit</span></div></div>
+        <button class="vbar" onclick="ctaFor('zararunway',$('player'))">Shop now</button>
       </section>` : `
       <section class="vid" data-i="${i}" style="--dur:${v.dur}">
         <img src="${U(v.img,800,1500)}" alt=""><div class="grad"></div>
@@ -221,8 +222,8 @@ function sizeZara(){
   const el = $("zslot"); if(!el) return;
   const box = el.getBoundingClientRect(); const W = $("screen").clientWidth;
   const availH = el.clientHeight || ($("screen").clientHeight - 260);
-  const w = Math.min(W - 24, Math.round(availH * 9/16)), h = Math.round(w * 16/9);
-  if(!el.firstChild){ el.innerHTML = slot("zaramulti", w, h); observeAll(el); }
+  const f = FL.zararunway, w = Math.min(W - 24, Math.round(availH * f.w/f.h)), h = Math.round(w * f.h/f.w);
+  if(!el.firstChild){ el.innerHTML = slot("zararunway", w, h); observeAll(el); }
   else { const fh = el.querySelector(".fhost"); fh.style.width = w+"px"; fh.style.height = h+"px"; }
 }
 function openXp(i){
@@ -235,6 +236,6 @@ function openXp(i){
 function openPlayer(i){ openLayer("player"); sizeZara(); requestAnimationFrame(() => { const t = document.querySelector(`#pfeed .vid[data-i="${i}"]`); $("pfeed").scrollTop = t ? t.offsetTop : 0; }); }
 function openFeed(focusAd){ openLayer("feed"); $("feedScroll").scrollTop = 0; if(focusAd) setTimeout(() => highlight($("natCard")), 350); }
 </script>
-<script src="../assets/flicks.js?v=1796784552"></script>
+<script src="../assets/flicks.js?v=1796784620"></script>
 </body>
 </html>

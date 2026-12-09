@@ -18,6 +18,9 @@ const FL = {
              v:{0:"https://www.zara.com/us/en/polka-dot-bomber-jacket-p08372236.html?v1=594401057&v2=2417772",
                 1:"https://www.zara.com/us/en/checked-bomber-jacket-p06318268.html?v1=590685516",
                 2:"https://www.zara.com/us/en/houndstooth-print-jacket-p05854708.html"} },
+  zararunway:{ name:"Zara", kind:"url", url:"../assets/runway.html?c=tops&r=3", sync:true, w:390, h:844,
+             site:"https://www.zara.com/us/en/woman-shirts-l1217.html", v:{},
+             lookUrl: sku => /^\d/.test(sku) ? `https://www.zara.com/us/en/search?searchTerm=${sku}` : "" },
   zaramulti:{ name:"Zara", kind:"url", url:"https://serve-dev.ads.flamapp.ai/embed?ad=flCQX4ThyZ2B4cQlMAQD2pu5", w:360, h:640,
              site:"https://www.zara.com/us/en/woman-new-in-l1180.html", v:{} },
   aveeno:  { name:"Aveeno", pre:DV3P, src:"https://flicks.flamapp.live/um792g/ad.js", w:540, h:540,
@@ -75,7 +78,7 @@ const FL = {
                 2:"https://www.ulta.com/p/matte-revolution-lipstick-pimprod2043355"} }
 };
 Object.assign(FL, (window.APP && APP.FLICKS_EXTRA) || {});
-const LOGO = { bk:"burgerking.svg", redbull:"redbull.svg", cadillac:"cadillac.svg", nike:"nike.svg", mercedes:"mercedes.svg", zara:"zara.webp", zaramulti:"zara.webp",
+const LOGO = { bk:"burgerking.svg", redbull:"redbull.svg", cadillac:"cadillac.svg", nike:"nike.svg", mercedes:"mercedes.svg", zara:"zara.webp", zaramulti:"zara.webp", zararunway:"zara.webp",
   gucci:"gucci.webp", samsung:"samsung.webp", coach:"coach.webp", cayman:"cayman.webp", aveeno:"aveeno.webp", gm:"generalmills.webp", ram:"ramtrucks.webp",
   ulta:"ultabeauty.webp", ua:"underarmour.webp" };
 /* The advertiser's real logo as a round avatar. */
@@ -127,7 +130,7 @@ function mount(host){
   fr.title = `${f.name} Flick`;
   fr.setAttribute("allow","autoplay; fullscreen; encrypted-media"); fr.setAttribute("scrolling","no");
   fr.style.width = f.w+"px"; fr.style.height = f.h+"px";
-  if(f.kind === "url"){ fr.src = f.url; fr.addEventListener("load", () => setTimeout(() => setReady(id), 600), { once:true }); }
+  if(f.kind === "url"){ fr.src = f.sync ? f.url + (f.url.includes("?") ? "&" : "?") + "slot=" + id : f.url; fr.addEventListener("load", () => setTimeout(() => setReady(id), 600), { once:true }); }
   else fr.srcdoc = tagDoc(id, f);
   const fit = () => { const w = host.clientWidth, h = host.clientHeight; if(!w || !h) return;
     const sc = Math.min(w/f.w, h/f.h); fr.style.transform = `translate(${(w-f.w*sc)/2}px,${(h-f.h*sc)/2}px) scale(${sc})`; };
@@ -163,6 +166,7 @@ window.addEventListener("message", e => {
   if(!host || e.source !== host.querySelector("iframe")?.contentWindow) return;
   if(m.type === "ready") setReady(m.slot);
   else if(m.type === "switch"){ s.diff = m.diff; document.dispatchEvent(new CustomEvent("flick-switch", { detail:{ slot:m.slot, key:s.key, diff:m.diff } })); }
+  else if(m.type === "look") s.look = m.sku;
   else if(m.type === "warn") console.info("[flicks] recovered warning", s.key, m.msg);
   else if(m.type === "error"){
     s.error = true; clearTimeout(s.timer); console.error("[flicks] render error", s.key, m.msg);
@@ -176,7 +180,7 @@ window.addEventListener("message", e => {
 });
 
 /* The product page for the variant on screen. */
-function variantUrl(s){ const f = FL[s.key]; return (f.v && f.v[s.diff]) || f.site; }
+function variantUrl(s){ const f = FL[s.key]; return (f.lookUrl && s.look && f.lookUrl(s.look)) || (f.v && f.v[s.diff]) || f.site; }
 function slotOf(key, scope=document){ const h = [...scope.querySelectorAll(`.fhost[data-key="${key}"]`)].find(x => SLOTS[x.dataset.slot]?.mounted) || scope.querySelector(`.fhost[data-key="${key}"]`); return h ? SLOTS[h.dataset.slot] : null; }
 function ctaFor(key, scope){ const s = slotOf(key, scope); openUrl(s ? variantUrl(s) : FL[key].site); }
 

@@ -2,7 +2,7 @@
 
 Concept demos of Flicks, Flam's zero latency interactive videos, inside the three T-Ads owned and operated mobile properties, in the placements T-Ads sells today:
 
-- **M-Play Lock screen** (`/mplay/`): lock screen carousel of five Flicks (Burger King, Red Bull, Nike, Mercedes-Benz, Aveeno; Display/Native 250x165, each expands to full size), vertical video player (Zara multi-product Flick, 540x960), content feed native (Cadillac, 300x250).
+- **M-Play Lock screen** (`/mplay/`): lock screen carousel of five Flicks (Burger King, Red Bull, Nike, Mercedes-Benz, Aveeno; Display/Native 250x165, each expands to full size), vertical video player (Zara runway Flick, 540x960), content feed native (Cadillac, 300x250).
 - **T-Play** (`/tplay/`): Top Stories native (Samsung, 300x250), Latest Videos vertical video (Gucci, 540x960), Entertainment native (Cayman Islands, 300x250), interstitial (Coach, 320x480).
 - **MetroZone** (`/metrozone/`): feed natives (General Mills, Ulta Beauty, 300x250), interstitial (Ram, 320x480), outstream video in article (Under Armour, 300x250).
 
