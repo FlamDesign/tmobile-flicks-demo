@@ -117,6 +117,17 @@ const STORIES = [
   [IM.s3,"Marathon season: the city routes runners love most","#ea4335","Sports Wire · 3h"],
   [IM.s4,"Holiday movie slate: what is worth seeing this month","#fbbc04","Screen Report · 4h"]
 ];
+const BODY = {
+  0:["She closed the final night of the tour in front of a sold-out stadium crowd, two and a half years after the first show.","Backstage, she talked about the songs she almost cut, the outfit change that nearly went wrong and the city that made the tour feel like home.","Fans have already started a petition for a live album. Her team says nothing is planned yet, but has not ruled it out."],
+  1:["The probe touched down on the far side of the Moon last month and spent eleven days drilling and collecting material.","The capsule landed safely this morning, and scientists say the first samples are older than anything brought back before.","Labs in four countries will study the material over the next year, starting with the dust that coats the surface."],
+  2:["Race organizers say entries are up almost a third on last year, with more first-time runners than ever.","Runners still pick the same favorites: flat, fast courses with big crowds along the way and a waterfront finish.","Training groups across the country are adding extra long runs on weekends to keep up with demand."],
+  3:["Four big releases land in theaters this month, alongside two streaming premieres that critics are already talking about.","A family adventure and an awards-season drama lead the slate, with a holiday comedy arriving the week before Christmas.","Early screenings have been strong, and two of the films are already being talked about for awards season."],
+  10:["A crime drama held the top spot for a third week, with a reality competition close behind.","Two of the ten shows are new this month, and both were renewed within days of launch.","Weekend viewing was up across the board as more people stayed in."],
+  11:["Organizers announced three headliners nobody saw coming, including a band playing its first show in eight years.","Ticket presale opens Friday, and passes for last year's festival sold out in under an hour.","The full lineup, with more than 90 acts across four stages, will be released next week."],
+  12:["The longer cut adds 40 minutes, including an alternate ending that was filmed but never shown.","The director said the studio asked for a shorter version at the time, and she never stopped thinking about the original.","It streams from Friday, with a limited run in select theaters."],
+  13:["Voting closes in two weeks, and three films are clear favorites in the top categories.","A small independent drama has picked up momentum after a run of critics' awards.","Several first-time nominees are expected this year, especially in the acting categories."],
+  14:["The cast spent three months filming in a single small town, and most of the extras were locals.","Several of the funniest scenes were improvised on the day and kept in the final cut.","The film has already passed its opening-weekend target and is heading for a second week at number one."]
+};
 const VIDS = [
   { img:IM.v1, who:"Style Edit", h:"Three ways to wear one midi dress", p:"Fashion · 914K views" },
   { ad:"gucci" },
@@ -170,8 +181,7 @@ window.APP = {
   <div class="layer" id="article">
     <div class="ah"><button onclick="back()" style="width:36px;height:36px;display:grid;place-items:center">${I.back}</button><span id="artSrc"></span></div>
     <div class="ab noscroll"><img id="artImg" alt=""><h1 id="artH"></h1><div class="by" id="artBy"></div>
-      <p>This is a sample story inside the T-Play concept demo. The interstitial you just saw runs in T-Play's 320x480 interstitial slot, the moment a reader opens a story.</p>
-      <p>With a Flick in that slot, the reader can switch between products inside the ad itself before deciding to visit the advertiser.</p></div>
+<div id="artText"></div></div>
   </div>
 
   <div class="layer up" id="watch">
@@ -234,7 +244,7 @@ let interT, pendingStory = 0;
 function openStory(i){
   pendingStory = i;
   const s = i >= 10 ? ENT[i-10] : STORIES[i];
-  $("artImg").src = U(s[0],800,420); $("artH").textContent = s[1]; $("artBy").textContent = i >= 10 ? s[2] : s[3]; $("artSrc").textContent = (i >= 10 ? s[2] : s[3]).split(" · ")[0];
+  $("artImg").src = U(s[0],800,420); $("artH").textContent = s[1]; $("artText").innerHTML = (BODY[i]||[]).map(t => `<p>${t}</p>`).join(""); $("artBy").textContent = i >= 10 ? s[2] : s[3]; $("artSrc").textContent = (i >= 10 ? s[2] : s[3]).split(" · ")[0];
   openLayer("article");
   openLayer("inter"); sizeInter();
   let n = 5; $("interX").textContent = n; clearInterval(interT);

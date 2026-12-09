@@ -62,14 +62,10 @@ const FL = {
                 2:"https://www.underarmour.com/en-us/p/heatgear_elite_womens_crop_mock_short_sleeve/6014710.html"} },
   redbull: { name:"Red Bull", pre:URLTAG+STUDIO, src:"https://flicks.flamapp.live/lp9g6v/ad.js", w:540, h:540,
              site:"https://www.redbull.com/us-en/energydrink/red-bull-energy-drink", v:{} },
-  newera:  { name:"New Era", pre:DV3P, src:"https://flicks.flamapp.live/gwhttp/ad.js", w:540, h:540,
-             site:"https://www.neweracap.com/products/new-york-mets-9forty-apex-snapback",
-             v:{0:"https://www.neweracap.com/products/new-york-mets-9forty-apex-snapback",
-                1:"https://www.neweracap.com/products/detroit-tigers-washed-stone-cotton-9twenty-adjustable",
-                2:"https://www.neweracap.com/products/alpha-industries-x-los-angeles-dodgers-olive-green-9forty-m-crown-a-frame-snapback",
-                3:"https://www.neweracap.com/products/new-york-yankees-side-patch-bright-red-9forty-adjustable"} },
-  lovesac: { name:"Lovesac", pre:URLTAG+STUDIO, src:"https://flicks.flamapp.live/vnswvi/ad.js", w:540, h:540,
-             site:"https://www.lovesac.com/sacs", v:{} },
+  nike:    { name:"Nike", pre:`var ExitApi=window.ExitApi||{exit:function(){}},clickTag="";`, src:"https://native-ads-dev.appless.workers.dev/6a97885c9e74536944d35d53_dsefds/ad.js", w:540, h:540,
+             site:"https://www.nike.com/w/womens-training-gym-clothing-58jtoz5e1x6z6ymx6", v:{} },
+  mercedes:{ name:"Mercedes-Benz", pre:`var ExitApi=window.ExitApi||{exit:function(){}},clickTag="";`, src:"https://native-ads.appless.workers.dev/6a9bc07393e71f3ec9b12c81_i3pdeq/ad.js", w:540, h:540,
+             site:"https://www.mbusa.com/en/vehicles/class/s-class/sedan", v:{} },
   cadillac:{ name:"Cadillac", pre:URLTAG+STUDIO, src:"https://flicks.flamapp.live/z70k1k/ad.js", w:540, h:540,
              site:"https://www.cadillac.com/electric/optiq", v:{} },
   ulta:    { name:"Ulta Beauty", pre:DV3P, src:"https://flicks.flamapp.live/tzed9x/ad.js", w:540, h:540,
@@ -79,7 +75,7 @@ const FL = {
                 2:"https://www.ulta.com/p/matte-revolution-lipstick-pimprod2043355"} }
 };
 Object.assign(FL, (window.APP && APP.FLICKS_EXTRA) || {});
-const LOGO = { bk:"burgerking.svg", redbull:"redbull.svg", cadillac:"cadillac.svg", lovesac:"lovesac.svg", newera:"neweracap.webp", zara:"zara.webp", zaramulti:"zara.webp",
+const LOGO = { bk:"burgerking.svg", redbull:"redbull.svg", cadillac:"cadillac.svg", nike:"nike.svg", mercedes:"mercedes.svg", zara:"zara.webp", zaramulti:"zara.webp",
   gucci:"gucci.webp", samsung:"samsung.webp", coach:"coach.webp", cayman:"cayman.webp", aveeno:"aveeno.webp", gm:"generalmills.webp", ram:"ramtrucks.webp",
   ulta:"ultabeauty.webp", ua:"underarmour.webp" };
 /* The advertiser's real logo as a round avatar. */

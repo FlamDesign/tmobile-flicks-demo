@@ -97,6 +97,17 @@ const STORIES = [
   [IM.n6,"How to split a phone bill with friends without the drama","Money · 7h"],
   [IM.n7,"A 15 minute workout for busy mornings","Health · 8h"]
 ];
+const BODY = [
+  ["The starting five is expected to stay the same for Game 2, with the coach saying after practice that he likes what he saw in the opener.","The team's starting guard is listed as probable with a sore ankle, but took part in the full shootaround on Tuesday morning.","Game 1 came down to the final two minutes, and both teams said rebounding would decide the series.","Tip-off is at 7:30 p.m. Eastern, and the arena expects another sellout."],
+  ["The new routes run every 20 minutes between midnight and 5 a.m. and cover hospitals, airports and late-shift jobs.","Riders asked for the change in a survey last spring, and the routes were tested for six months before approval.","Fares stay the same, and passes already in use will work on the new routes.","Route maps and times are available at stations and in the transit app from Friday."],
+  ["A few cheap pantry staples and one good sauce can turn rice, noodles or tortillas into something that tastes like takeout.","Cooks recommend making a big batch of sauce on Sunday and keeping it in the fridge for the week.","Sheet-pan dinners are the other shortcut: everything goes in one tray, so there is only one thing to wash.","Most of these meals come in under $4 a serving and take about 20 minutes."],
+  ["The rookie came off the bench in the 70th minute and scored twice in stoppage time to turn the derby around.","It was his first goal for the senior team, and the second came from a header in the last minute.","The win moves the club into the top four for the first time this season.","His coach said afterward that the young striker had been the best player in training all month."],
+  ["The band added 20 dates after the first run of shows sold out within hours.","The new dates run through late summer, including several cities the band has not played in more than a decade.","Presale opens Thursday for fan club members, with general sale on Saturday morning.","The band said it is also recording new music between legs of the tour."],
+  ["Twelve films are set for release this month, from a superhero sequel to a quiet family drama that won early festival prizes.","Two of the biggest releases arrive on the same weekend, which is setting up a box-office race.","Streaming services are also adding a handful of originals, timed for the holiday break.","Early reviews are strongest for an animated adventure and a true-crime thriller."],
+  ["A weekend road trip doesn't have to be expensive. State parks, small lake towns and scenic byways are all within a few hours of most cities.","Packing food and booking a cabin midweek can cut costs by half.","Fall foliage routes are still at their best in many areas through mid-month.","Check road conditions and park hours before you go, since some close early in winter."],
+  ["Most carriers let you split a family plan by line, so everyone pays for what they use.","Setting up automatic payments from each person avoids the monthly reminder messages.","Shared plans often come out cheaper per line than separate plans, especially with four or more people.","Agreeing up front on who pays for device upgrades helps avoid surprises later."],
+  ["Fifteen minutes is enough for a full-body workout if you keep the rest periods short.","Trainers recommend a mix of squats, push-ups, lunges and planks, in 40-second rounds.","No equipment is needed, and it can be done in a living room or a hotel room.","Doing it three mornings a week is enough to notice a difference within a month."]
+];
 const I = {
   back:`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg>`,
   x:`<svg width="16" height="16" viewBox="0 0 24 24" stroke="#fff" stroke-width="2.4"><path d="M6 6l12 12M18 6L6 18"/></svg>`
@@ -176,15 +187,14 @@ function sizeInter(){
 }
 let interT;
 function openStory(i, skipInter){
-  const s = STORIES[i];
+  const s = STORIES[i], B = BODY[i];
   const W = Math.min($("screen").clientWidth - 28, 362);
   $("artSrc").textContent = s[2].split(" · ")[0];
   $("artBody").innerHTML = `<img class="hero" src="${U(s[0],800,420)}" alt=""><h1>${s[1]}</h1><div class="by">${s[2]}</div>
-    <p>This is a sample story inside the MetroZone concept demo. Stories like this are where Metro customers spend their time in the app, every day.</p>
+    <p>${B[0]}</p><p>${B[1]}</p>
     <div class="os" id="uaBlock"><div class="lbl">Advertisement</div>${slot("ua", W, W)}
       <div class="ft"><p>${logo("ua")}<b>Under Armour</b> · HeatGear Elite Crop Mock, in three colors.</p><button class="cta" onclick="ctaFor('ua',$('article'))">Shop now</button></div></div>
-    <p>Outstream video plays inside the article as the reader scrolls past it. As a Flick, the reader can switch colors in the video itself, without leaving the story.</p>
-    <p>The rest of the story continues here.</p>`;
+    <p>${B[2]}</p><p>${B[3]}</p>`;
   openLayer("article");
   $("artBody").scrollTop = 0;
   if(skipInter){ setTimeout(() => { const b = $("uaBlock"); $("artBody").scrollTo({ top: b.offsetTop - 60, behavior:"smooth" }); highlight(b); }, 300); return; }

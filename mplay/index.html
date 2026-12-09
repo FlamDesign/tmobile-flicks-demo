@@ -118,8 +118,8 @@ const IM = {
 const RAIL = [
   { k:"bk", c:"#502314", p:"Your Whopper, your way. Pick a favourite and order ahead.", cta:"Order now" },
   { k:"redbull", c:"#0e1d4f", p:"Red Bull gives you wiiings. Pick your edition.", cta:"Shop now" },
-  { k:"newera", c:"#1b2a4a", p:"Rep your team. Four caps, one tap away.", cta:"Shop caps" },
-  { k:"lovesac", c:"#2b2622", p:"Pick your sac. Sink in.", cta:"Shop Sacs" },
+  { k:"nike", c:"#1c1c1e", p:"Own your movement. Three sets for every session.", cta:"Shop now" },
+  { k:"mercedes", c:"#26292e", p:"The 2026 S-Class. Choose your finish.", cta:"Explore S-Class" },
   { k:"aveeno", c:"#3f5a3a", p:"Daily hydration for every skin and hair type. Find yours.", cta:"Shop now" }
 ];
 const PLAY_SVG = `<svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>`;
@@ -144,7 +144,7 @@ window.APP = {
   sub:"M-Play",
   intro:"The Metro lock screen is the first thing a Metro customer sees, dozens of times a day. Here Flicks run in the lock screen carousel, in the vertical video player and in the content feed, all without unlocking the phone.",
   FORMATS:[
-    { n:"Lock screen carousel", d:"Burger King, Red Bull, New Era, Lovesac, Aveeno · five Flicks, each expands to full size", spec:"Display/Native 250x165", run(){ highlight($("rail")); $("rail").scrollTo({left:0,behavior:"smooth"}); }, on:s => !s.top },
+    { n:"Lock screen carousel", d:"Burger King, Red Bull, Nike, Mercedes-Benz, Aveeno · five Flicks, each expands to full size", spec:"Display/Native 250x165", run(){ highlight($("rail")); $("rail").scrollTo({left:0,behavior:"smooth"}); }, on:s => !s.top },
     { n:"Vertical video player", d:"Zara multi-product Flick · between videos in the lock screen player", spec:"Vertical video 540x960 · :15", run(){ openPlayer(1); }, on:s => s.top === "player" },
     { n:"Content feed native", d:"Cadillac · native card in the lock screen feed", spec:"Display/Native 300x250", run(){ openFeed(true); }, on:s => s.top === "feed" }
   ],
