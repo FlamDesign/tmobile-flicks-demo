@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Roboto+Flex:opsz,wght@8..144,200;8..144,300;8..144,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/flicks.css?v=1796784041">
+<link rel="stylesheet" href="../assets/flicks.css?v=1796784141">
 <style>
 /* ================= M-Play Lock screen skin (Metro, Android) ================= */
 .lock{position:absolute;inset:0;overflow:hidden;background:#222}
@@ -76,9 +76,9 @@
 @keyframes pg{to{width:100%}}
 /* ad item: the Flick sits above the app's CTA bar, so its own thumbnails stay tappable */
 .vid.ad{background:#000}
-.vid.ad .fslot{position:absolute;left:0;right:0;top:calc(var(--top) + 40px);bottom:calc(var(--bot) + 132px);display:grid;place-items:center}
+.vid.ad .fslot{position:absolute;left:0;right:0;top:calc(var(--top) + 40px);bottom:calc(var(--bot) + 74px);display:grid;place-items:center}
 .vid.ad .fslot .fhost{border-radius:14px}
-.vid.ad .adhd{position:absolute;left:14px;right:14px;bottom:calc(var(--bot) + 82px);z-index:3;display:flex;align-items:center;gap:9px}
+.vid.ad .adhd{position:absolute;left:14px;right:14px;bottom:calc(var(--bot) + 22px);z-index:3;display:flex;align-items:center;gap:9px}
 .vid.ad .adhd .lg{width:36px;height:36px;border-radius:50%}
 .vid.ad .adhd b{display:block;font-size:14px}
 .vid.ad .adhd span{font-size:12px;color:#bdbdbd}
@@ -193,7 +193,6 @@ window.APP = {
       <section class="vid ad" data-i="${i}">
         <div class="fslot" id="zslot"></div>
         <div class="adhd">${logo("zara")}<div><b>Zara <span class="adpill">Ad</span></b><span>New in: the winter edit</span></div></div>
-        <button class="vbar" onclick="ctaFor('zaramulti',$('player'))">Shop now</button>
       </section>` : `
       <section class="vid" data-i="${i}" style="--dur:${v.dur}">
         <img src="${U(v.img,800,1500)}" alt=""><div class="grad"></div>
@@ -238,6 +237,6 @@ function openXp(i){
 function openPlayer(i){ openLayer("player"); sizeZara(); requestAnimationFrame(() => { const t = document.querySelector(`#pfeed .vid[data-i="${i}"]`); $("pfeed").scrollTop = t ? t.offsetTop : 0; }); }
 function openFeed(focusAd){ openLayer("feed"); $("feedScroll").scrollTop = 0; if(focusAd) setTimeout(() => highlight($("natCard")), 350); }
 </script>
-<script src="../assets/flicks.js?v=1796784041"></script>
+<script src="../assets/flicks.js?v=1796784141"></script>
 </body>
 </html>
