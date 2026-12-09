@@ -209,7 +209,9 @@ function openLayer(id, opts={}){
 function closeTop(){ const id = STACK.pop(); if(id){ $(id).classList.remove("on"); (APP.onClose||(()=>{}))(id); } markFmt(); }
 function back(){ if(STACK.length || $("sheetFmt").classList.contains("on")) history.back(); }
 function closeAll(){ while(STACK.length) closeTop(); }
+let runAfterPop = null;
 addEventListener("popstate", () => {
+  if(runAfterPop !== null){ const i = runAfterPop; runAfterPop = null; APP.FORMATS[i].run(); markFmt(i); return; }
   if($("sheetFmt").classList.contains("on")){ $("sheetFmt").classList.remove("on"); if(pendingRun !== null){ const i = pendingRun; pendingRun = null; runNow(i); } return; }
   closeTop();
 });
@@ -226,9 +228,11 @@ function runFmt(i){
   if($("sheetFmt").classList.contains("on")){ pendingRun = i; history.back(); return; }
   runNow(i);
 }
+/* Close any open layers first, rewinding exactly their history entries, then run the placement. Never leaves the page. */
 function runNow(i){
-  const n = STACK.length; if(n){ closeAll(); history.go(-n); }
-  setTimeout(() => { APP.FORMATS[i].run(); markFmt(i); }, n ? 60 : 0);
+  const n = STACK.length;
+  if(n){ closeAll(); runAfterPop = i; history.go(-n); return; }
+  APP.FORMATS[i].run(); markFmt(i);
 }
 let lastFmt = 0;
 function markFmt(i){
