@@ -50,22 +50,28 @@ input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .ctl label{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--mute)}
 .ctl label output{color:var(--ink);font-weight:500}
 .eyebrow{color:var(--sand)}
+.breakdown{margin-top:16px;background:rgba(15,15,15,.45);border:1px solid var(--line);border-radius:20px;padding:22px;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.breakdown h2{font-size:20px;line-height:1.2;letter-spacing:-.03em}
+.breakdown .bars{margin-top:16px}
 </style>
 <section class="hero"><div class="wrap">
 <div class="eyebrow">T-Mobile x Flicks</div>
-<h1>Your additional revenue from Flicks on MetroZone, M-Play and T-Play</h1>
+<h1>Additional revenue from Flicks on MetroZone, M-Play and T-Play</h1>
 <div class="big">
 <div class="stat main"><b id="addY"></b><span>Additional T-Mobile revenue a year</span></div>
 <div class="stat"><b id="impM"></b><span>Flicks impressions a month</span></div>
 </div>
+<div class="breakdown">
+<h2>Breakdown by property</h2>
+<div class="bars" id="bars"></div>
+</div>
 <div class="glob">
 <div class="ctl"><label for="g_share">Share of Flicks-slot inventory sold as Flicks <output id="o_share"></output></label><input type="range" id="g_share" min="1" max="25" step="1" value="5"></div>
-<div class="ctl"><label for="g_prem">Your premium on CPM for Flicks slots <output id="o_prem"></output></label><input type="range" id="g_prem" min="10" max="50" step="5" value="20"></div>
 </div>
 </div></section>
 
 <style>
-.props{padding:24px 0 12px}
+.props{padding:24px 0 56px}
 .props h2,.split h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1}
 .sub{color:var(--mute);font-size:14px;margin:10px 0 24px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
@@ -80,7 +86,7 @@ input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 </style>
 <section class="props"><div class="wrap">
 <h2>By property</h2>
-<p class="sub">Impression volumes from the T-Ads O&amp;O Mobile Media one-sheet, Oct 2026. CPMs and slot shares are starting values to set to your own.</p>
+<p class="sub">Impression volumes from the T-Ads O&amp;O Mobile Media one-sheet, Oct 2026. CPMs, slot shares and premiums are starting values to adjust.</p>
 <div class="grid" id="cards"></div>
 </div></section>
 
@@ -94,11 +100,7 @@ input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 @media(max-width:520px){.row{grid-template-columns:100px minmax(0,1fr) 70px}}
 footer{background:linear-gradient(180deg,var(--bg),#2a1712 60%,#462625);color:var(--mute);font-size:13px;padding:48px 0 36px}
 </style>
-<section class="split"><div class="wrap">
-<h2>Additional revenue a year by property</h2>
-<div class="bars" id="bars"></div>
-</div></section>
-<footer><div class="wrap">Additional revenue = your premium on every Flicks impression.</div></footer>
+<footer><div class="wrap">Additional revenue = premium on CPM for every Flicks impression.</div></footer>
 
 <script>
 {
@@ -115,19 +117,20 @@ $("cards").innerHTML=P.map(p=>`<div class="card">
 <div class="num"><label for="${p.id}_imp">Monthly sold impressions (millions)</label><input type="number" id="${p.id}_imp" min="0" step="0.1" value="${p.imp}"></div>
 <div class="ctl"><label for="${p.id}_cpm">Current CPM <output id="${p.id}_ocpm"></output></label><input type="range" id="${p.id}_cpm" min="1" max="40" step="0.5" value="${p.cpm}"></div>
 <div class="ctl"><label for="${p.id}_share">Share of impressions in Flicks slots <output id="${p.id}_oshare"></output></label><input type="range" id="${p.id}_share" min="0" max="100" step="1" value="${p.share}"></div>
+<div class="ctl"><label for="${p.id}_prem">Premium on CPM for Flicks slots <output id="${p.id}_oprem"></output></label><input type="range" id="${p.id}_prem" min="10" max="50" step="5" value="20"></div>
 <div class="res">
 <div>Flicks impressions a month<b id="${p.id}_fi"></b></div>
-<div>Your revenue on Flicks a year<b id="${p.id}_mv"></b></div>
+<div>Revenue on Flicks a year<b id="${p.id}_mv"></b></div>
 <div class="hi" style="grid-column:1/-1">Additional revenue a year<b id="${p.id}_ad"></b></div>
 </div></div>`).join("");
 function calc(){
- const fs=+$("g_share").value/100, pr=+$("g_prem").value/100;
- $("o_share").textContent=Math.round(fs*100)+"%";$("o_prem").textContent=Math.round(pr*100)+"%";
+ const fs=+$("g_share").value/100;
+ $("o_share").textContent=Math.round(fs*100)+"%";
  let A=0,I=0;const rows=[];
  for(const p of P){
-  const imp=Math.max(0,+$(p.id+"_imp").value||0)*1e6,cpm=+$(p.id+"_cpm").value,sh=+$(p.id+"_share").value/100;
+  const imp=Math.max(0,+$(p.id+"_imp").value||0)*1e6,cpm=+$(p.id+"_cpm").value,sh=+$(p.id+"_share").value/100,pr=+$(p.id+"_prem").value/100;
   const fi=imp*sh*fs,mv=fi*cpm*(1+pr)/1000*12,ad=fi*cpm/1000*12*pr;
-  $(p.id+"_ocpm").textContent="$"+cpm.toFixed(2);$(p.id+"_oshare").textContent=Math.round(sh*100)+"%";
+  $(p.id+"_ocpm").textContent="$"+cpm.toFixed(2);$(p.id+"_oshare").textContent=Math.round(sh*100)+"%";$(p.id+"_oprem").textContent=Math.round(pr*100)+"%";
   $(p.id+"_fi").textContent=count(fi);$(p.id+"_mv").textContent=money(mv);$(p.id+"_ad").textContent=money(ad);
   A+=ad;I+=fi;rows.push([p.name,ad]);
  }
