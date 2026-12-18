@@ -56,7 +56,7 @@ input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 </style>
 <section class="hero"><div class="wrap">
 <div class="eyebrow">T-Mobile x Flicks</div>
-<h1>Additional revenue from Flicks on MetroZone, M-Play and T-Play</h1>
+<h1>Additional revenue from Flicks on MetroZone, <span style="white-space:nowrap">M-Play</span> and <span style="white-space:nowrap">T-Play</span></h1>
 <div class="big">
 <div class="stat main"><b id="addY"></b><span>Additional T-Mobile revenue a year</span></div>
 <div class="stat"><b id="impM"></b><span>Flicks impressions a month</span></div>
@@ -98,7 +98,37 @@ input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .track{height:10px;background:rgba(255,255,255,.08);border-radius:5px;overflow:hidden}
 .fill{height:100%;background:linear-gradient(90deg,var(--deep),var(--ember) 70%,#ff7a45);border-radius:5px;transition:width .25s}
 .row span:last-child{text-align:right;font-weight:500}
-@media(max-width:520px){.row{grid-template-columns:100px minmax(0,1fr) 70px}}
+@media(max-width:600px){
+.wrap{padding:0 16px}
+.nav{padding:12px 0}
+.bar{padding:8px 8px 8px 16px}
+.bar svg{height:24px}
+.pill{font-size:13px;padding:7px 12px}
+.hero{padding-top:120px;padding-bottom:32px;margin-top:-80px}
+.hero h1{font-size:30px;margin-top:10px}
+.big{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:24px}
+.stat{padding:16px;border-radius:16px}
+.stat b{font-size:28px}
+.stat span{font-size:12px;display:block;line-height:1.35;margin-top:4px}
+.breakdown{padding:16px;border-radius:16px;margin-top:10px}
+.breakdown h2{font-size:17px}
+.row{grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;font-size:13px}
+.row .track{grid-column:1/-1;grid-row:2}
+.glob{gap:14px;margin-top:22px}
+.ctl label{font-size:13px}
+input[type=range]{height:36px}
+.props{padding:8px 0 40px}
+.props h2{font-size:24px}
+.sub{font-size:13px;margin:8px 0 18px}
+.card{padding:18px;gap:12px;border-radius:16px}
+.card h3{font-size:19px}
+.num{font-size:13px}
+.num input{width:110px;padding:8px 12px}
+.res b{font-size:16px}
+.res .hi b{font-size:22px}
+footer{padding:32px 0 28px}
+}
+
 footer{background:linear-gradient(180deg,var(--bg),#2a1712 60%,#462625);color:var(--mute);font-size:13px;padding:48px 0 36px}
 </style>
 <footer><div class="wrap">Additional revenue = premium on CPM for every Flicks impression.</div></footer>
