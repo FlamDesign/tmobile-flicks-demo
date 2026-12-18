@@ -67,6 +67,7 @@ input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 </div>
 <div class="glob">
 <div class="ctl"><label for="g_share">Share of Flicks-slot inventory sold as Flicks <output id="o_share"></output></label><input type="range" id="g_share" min="1" max="25" step="1" value="5"></div>
+<div class="ctl"><label for="g_prem">Premium on CPM for Flicks slots, all properties <output id="o_prem"></output></label><input type="range" id="g_prem" min="10" max="50" step="1" value="20"></div>
 </div>
 </div></section>
 
@@ -86,7 +87,7 @@ input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 </style>
 <section class="props"><div class="wrap">
 <h2>By property</h2>
-<p class="sub">Impression volumes from the T-Ads O&amp;O Mobile Media one-sheet, Oct 2026. CPMs, slot shares and premiums are starting values to adjust.</p>
+<p class="sub">Impression volumes from the T-Ads O&amp;O Mobile Media one-sheet, Oct 2026. CPMs, slot shares and premiums are starting values to adjust. When premiums differ, the all-properties premium shows the blended rate.</p>
 <div class="grid" id="cards"></div>
 </div></section>
 
@@ -117,7 +118,7 @@ $("cards").innerHTML=P.map(p=>`<div class="card">
 <div class="num"><label for="${p.id}_imp">Monthly sold impressions (millions)</label><input type="number" id="${p.id}_imp" min="0" step="0.1" value="${p.imp}"></div>
 <div class="ctl"><label for="${p.id}_cpm">Current CPM <output id="${p.id}_ocpm"></output></label><input type="range" id="${p.id}_cpm" min="1" max="40" step="0.5" value="${p.cpm}"></div>
 <div class="ctl"><label for="${p.id}_share">Share of impressions in Flicks slots <output id="${p.id}_oshare"></output></label><input type="range" id="${p.id}_share" min="0" max="100" step="1" value="${p.share}"></div>
-<div class="ctl"><label for="${p.id}_prem">Premium on CPM for Flicks slots <output id="${p.id}_oprem"></output></label><input type="range" id="${p.id}_prem" min="10" max="50" step="5" value="20"></div>
+<div class="ctl"><label for="${p.id}_prem">Premium on CPM for Flicks slots <output id="${p.id}_oprem"></output></label><input type="range" id="${p.id}_prem" min="10" max="50" step="1" value="20"></div>
 <div class="res">
 <div>Flicks impressions a month<b id="${p.id}_fi"></b></div>
 <div>Revenue on Flicks a year<b id="${p.id}_mv"></b></div>
@@ -126,19 +127,22 @@ $("cards").innerHTML=P.map(p=>`<div class="card">
 function calc(){
  const fs=+$("g_share").value/100;
  $("o_share").textContent=Math.round(fs*100)+"%";
- let A=0,I=0;const rows=[];
+ let A=0,I=0,B=0,S=0;const rows=[];
  for(const p of P){
   const imp=Math.max(0,+$(p.id+"_imp").value||0)*1e6,cpm=+$(p.id+"_cpm").value,sh=+$(p.id+"_share").value/100,pr=+$(p.id+"_prem").value/100;
   const fi=imp*sh*fs,mv=fi*cpm*(1+pr)/1000*12,ad=fi*cpm/1000*12*pr;
   $(p.id+"_ocpm").textContent="$"+cpm.toFixed(2);$(p.id+"_oshare").textContent=Math.round(sh*100)+"%";$(p.id+"_oprem").textContent=Math.round(pr*100)+"%";
   $(p.id+"_fi").textContent=count(fi);$(p.id+"_mv").textContent=money(mv);$(p.id+"_ad").textContent=money(ad);
-  A+=ad;I+=fi;rows.push([p.name,ad]);
+  A+=ad;I+=fi;B+=fi*cpm/1000*12;S+=pr;rows.push([p.name,ad]);
  }
  $("addY").textContent=money(A);$("impM").textContent=count(I);
+ const gp=Math.round((B>0?A/B:S/P.length)*100);
+ $("g_prem").value=gp;$("o_prem").textContent=gp+"%";
  const mx=Math.max(...rows.map(r=>r[1]),1);
  rows.sort((a,b)=>b[1]-a[1]);
  $("bars").innerHTML=rows.map(r=>`<div class="row"><span>${r[0]}</span><div class="track"><div class="fill" style="width:${(r[1]/mx*100).toFixed(1)}%"></div></div><span>${money(r[1])}</span></div>`).join("");
 }
+document.addEventListener("input",e=>{if(e.target.id==="g_prem")for(const p of P)$(p.id+"_prem").value=e.target.value},true);
 const run=()=>{try{calc()}catch(e){console.error(e)}};
 for(const el of document.querySelectorAll("input"))for(const ev of["input","change","pointerup","keyup"])el.addEventListener(ev,run);
 document.addEventListener("input",run,true);
